@@ -11,22 +11,22 @@
             --navy: #101d35;
             --navy-light: #192b49;
             --gold: #c9a45c;
-            --gold-light: #e1c58b;
+            --gold-light: #e4cb98;
             --white: #ffffff;
             --background: #f7f8fa;
-            --text: #263247;
+            --surface: #ffffff;
+            --text: #202d42;
             --muted: #718096;
-            --card: #ffffff;
-            --border: #e7eaf0;
-            --shadow: 0 15px 45px rgba(16, 29, 53, 0.08);
+            --border: #e5e9ef;
+            --shadow: 0 15px 45px rgba(16, 29, 53, 0.07);
         }
 
         body.dark-mode {
-            --background: #0c1423;
-            --text: #e8edf5;
-            --muted: #a0aec0;
-            --card: #142139;
-            --border: #263650;
+            --background: #0b1423;
+            --surface: #142139;
+            --text: #edf1f7;
+            --muted: #a5b1c2;
+            --border: #293951;
             --shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
         }
 
@@ -49,12 +49,12 @@
         }
 
         a {
-            text-decoration: none;
             color: inherit;
+            text-decoration: none;
         }
 
         button {
-            font-family: inherit;
+            font: inherit;
         }
 
         .container {
@@ -62,14 +62,14 @@
             margin: auto;
         }
 
-        /* NAVIGATION */
+        /* HEADER */
 
         header {
             background: var(--navy);
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 3px 18px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 3px 20px rgba(0, 0, 0, 0.12);
         }
 
         .navbar {
@@ -83,38 +83,39 @@
         .logo {
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 10px;
             color: white;
-            font-size: 22px;
+            font-size: 21px;
             font-weight: 800;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
         }
 
-        .logo-mark {
+        .logo-symbol {
             width: 39px;
             height: 39px;
             border: 2px solid var(--gold);
             border-radius: 11px;
             display: grid;
             place-items: center;
-            color: var(--gold);
+            color: var(--gold-light);
             font-size: 21px;
             font-weight: 800;
         }
 
-        .logo span:last-child {
+        .logo-name span {
             color: var(--gold-light);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 29px;
+            gap: 27px;
         }
 
         .nav-links a {
-            color: #e6eaf0;
-            font-size: 14px;
+            color: #dce3ed;
+            font-size: 13px;
             font-weight: 600;
             transition: color 0.25s;
         }
@@ -149,90 +150,94 @@
         /* HERO */
 
         .hero {
-            min-height: 430px;
-            background:
-                linear-gradient(110deg, rgba(11, 25, 48, 0.97), rgba(18, 39, 68, 0.87)),
-                radial-gradient(circle at 85% 25%, rgba(201,164,92,0.2), transparent 35%);
+            min-height: 420px;
             display: flex;
             align-items: center;
             position: relative;
             overflow: hidden;
+            background:
+                linear-gradient(110deg, rgba(10, 24, 46, 0.98), rgba(20, 43, 73, 0.91)),
+                var(--navy);
         }
 
-        .hero::after {
+        .hero::before {
             content: "";
             position: absolute;
-            width: 480px;
-            height: 480px;
-            border: 1px solid rgba(201,164,92,0.2);
+            width: 510px;
+            height: 510px;
+            border: 1px solid rgba(201,164,92,0.25);
             border-radius: 50%;
-            right: -120px;
-            top: -120px;
+            right: -130px;
+            top: -140px;
             box-shadow:
                 0 0 0 45px rgba(201,164,92,0.035),
                 0 0 0 90px rgba(201,164,92,0.025);
         }
 
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border: 1px solid rgba(201,164,92,0.2);
+            border-radius: 50%;
+            right: 30px;
+            bottom: -150px;
+        }
+
         .hero-content {
+            max-width: 760px;
             position: relative;
             z-index: 2;
-            max-width: 720px;
             padding: 85px 0;
         }
 
         .eyebrow {
             color: var(--gold-light);
-            text-transform: uppercase;
             font-size: 12px;
             letter-spacing: 3px;
+            text-transform: uppercase;
             font-weight: 700;
-            margin-bottom: 17px;
+            margin-bottom: 18px;
         }
 
         .hero h1 {
             color: white;
             font-size: clamp(39px, 6vw, 65px);
             line-height: 1.12;
-            margin-bottom: 22px;
             letter-spacing: -1.5px;
+            margin-bottom: 23px;
         }
 
         .hero h1 span {
             color: var(--gold-light);
         }
 
-        .hero p {
-            color: #d0d8e5;
-            max-width: 620px;
-            font-size: 17px;
+        .hero-description {
+            color: #cbd5e2;
+            max-width: 650px;
+            font-size: 16px;
         }
 
         .breadcrumb {
-            margin-top: 30px;
-            color: #c3ccda;
+            margin-top: 29px;
+            color: #aebbd0;
             font-size: 13px;
         }
 
         .breadcrumb span {
             color: var(--gold-light);
-            margin: 0 9px;
+            padding: 0 9px;
         }
 
-        /* INTRODUCTION */
+        /* SECTION GENERAL */
 
         .section {
             padding: 90px 0;
         }
 
-        .intro-grid {
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            align-items: center;
-            gap: 70px;
-        }
-
         .section-label {
-            color: #b38b45;
+            color: #b18a49;
             font-size: 12px;
             letter-spacing: 2.5px;
             font-weight: 800;
@@ -241,11 +246,11 @@
         }
 
         .section-heading {
-            font-size: clamp(30px, 4vw, 43px);
-            color: var(--text);
+            font-size: clamp(29px, 4vw, 43px);
             line-height: 1.2;
-            margin-bottom: 22px;
             letter-spacing: -0.8px;
+            margin-bottom: 21px;
+            color: var(--text);
         }
 
         .section-text {
@@ -254,11 +259,30 @@
             margin-bottom: 17px;
         }
 
-        .intro-visual {
-            min-height: 390px;
-            background: linear-gradient(145deg, #142744, #0d192d);
+        .center-heading {
+            max-width: 680px;
+            margin: 0 auto 48px;
+            text-align: center;
+        }
+
+        .center-heading .section-text {
+            margin-bottom: 0;
+        }
+
+        /* ABOUT INTRODUCTION */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.95fr;
+            align-items: center;
+            gap: 75px;
+        }
+
+        .about-visual {
+            min-height: 400px;
+            background: linear-gradient(145deg, #1b3456, #0c192d);
             border-radius: 18px;
-            padding: 38px;
+            padding: 40px;
             display: flex;
             align-items: flex-end;
             position: relative;
@@ -266,26 +290,26 @@
             box-shadow: var(--shadow);
         }
 
-        .intro-visual::before,
-        .intro-visual::after {
+        .about-visual::before,
+        .about-visual::after {
             content: "";
             position: absolute;
-            border: 1px solid rgba(201,164,92,0.35);
+            border: 1px solid rgba(201,164,92,0.3);
             border-radius: 50%;
         }
 
-        .intro-visual::before {
-            width: 310px;
-            height: 310px;
-            top: -90px;
-            right: -60px;
+        .about-visual::before {
+            width: 360px;
+            height: 360px;
+            top: -130px;
+            right: -90px;
         }
 
-        .intro-visual::after {
-            width: 230px;
-            height: 230px;
-            top: -50px;
-            right: -20px;
+        .about-visual::after {
+            width: 260px;
+            height: 260px;
+            top: -80px;
+            right: -40px;
         }
 
         .visual-content {
@@ -293,43 +317,81 @@
             z-index: 2;
         }
 
-        .visual-symbol {
+        .visual-mark {
             width: 65px;
             height: 65px;
+            border: 1px solid var(--gold);
+            border-radius: 15px;
             display: grid;
             place-items: center;
-            border: 1px solid var(--gold);
             color: var(--gold-light);
-            border-radius: 16px;
             font-size: 30px;
-            margin-bottom: 23px;
+            font-weight: 800;
+            margin-bottom: 24px;
         }
 
         .visual-content h3 {
             color: white;
             font-size: 27px;
-            margin-bottom: 9px;
+            margin-bottom: 10px;
         }
 
         .visual-content p {
-            color: #c1ccdc;
+            color: #c4cfde;
+            max-width: 350px;
             font-size: 14px;
-            max-width: 340px;
         }
 
-        /* MISSION AND VISION */
+        /* COMPANY PROFILE */
 
-        .purpose-section {
-            background: var(--card);
+        .profile-section {
+            background: var(--surface);
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
         }
 
-        .center-heading {
-            text-align: center;
-            max-width: 650px;
-            margin: 0 auto 48px;
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
         }
+
+        .profile-card {
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--background);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .profile-icon {
+            width: 53px;
+            height: 53px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: rgba(201,164,92,0.13);
+            color: #b18a49;
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .profile-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .profile-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* MISSION AND VISION */
 
         .purpose-grid {
             display: grid;
@@ -338,34 +400,24 @@
         }
 
         .purpose-card {
-            background: var(--background);
-            border: 1px solid var(--border);
+            padding: 40px;
             border-radius: 15px;
-            padding: 38px;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .purpose-card:hover {
-            transform: translateY(-6px);
+            background: var(--surface);
+            border: 1px solid var(--border);
             box-shadow: var(--shadow);
         }
 
-        .purpose-icon {
-            width: 55px;
-            height: 55px;
-            border-radius: 13px;
-            display: grid;
-            place-items: center;
-            background: rgba(201,164,92,0.14);
-            color: #b38b45;
-            font-size: 24px;
-            margin-bottom: 22px;
+        .purpose-number {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
         }
 
         .purpose-card h3 {
-            font-size: 23px;
-            margin-bottom: 13px;
-            color: var(--text);
+            font-size: 25px;
+            margin-bottom: 15px;
         }
 
         .purpose-card p {
@@ -375,16 +427,20 @@
 
         /* VALUES */
 
+        .values-section {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+
         .values-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 22px;
-            margin-top: 45px;
         }
 
         .value-card {
             padding: 29px;
-            background: var(--card);
+            background: var(--background);
             border: 1px solid var(--border);
             border-radius: 13px;
         }
@@ -394,12 +450,12 @@
             font-size: 13px;
             font-weight: 800;
             letter-spacing: 2px;
-            margin-bottom: 17px;
+            margin-bottom: 16px;
         }
 
         .value-card h3 {
             font-size: 19px;
-            margin-bottom: 11px;
+            margin-bottom: 10px;
         }
 
         .value-card p {
@@ -407,56 +463,48 @@
             font-size: 14px;
         }
 
-        /* LEADERSHIP */
+        /* FOUNDER */
 
-        .leadership-section {
-            background: var(--card);
-            border-top: 1px solid var(--border);
-        }
-
-        .leader-card {
-            max-width: 850px;
-            margin: 0 auto;
+        .founder-grid {
+            max-width: 900px;
+            margin: auto;
             display: grid;
-            grid-template-columns: 260px 1fr;
-            background: var(--background);
+            grid-template-columns: 300px 1fr;
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 17px;
             overflow: hidden;
             box-shadow: var(--shadow);
         }
 
-        .leader-placeholder {
-            min-height: 290px;
-            background: linear-gradient(145deg, #1b3456, #0e1c32);
+        .founder-image {
+            min-height: 330px;
+            background: linear-gradient(145deg, #1b3456, #0c192d);
             display: grid;
             place-items: center;
             color: var(--gold-light);
-            font-size: 75px;
+            font-size: 80px;
+            font-weight: 700;
         }
 
-        .leader-info {
-            padding: 39px;
+        .founder-info {
+            padding: 42px;
             align-self: center;
         }
 
-        .leader-info .section-label {
-            margin-bottom: 9px;
-        }
-
-        .leader-info h3 {
-            font-size: 27px;
+        .founder-info h3 {
+            font-size: 28px;
             margin-bottom: 5px;
         }
 
-        .leader-title {
-            color: #b38b45;
+        .founder-role {
+            color: #b18a49;
             font-size: 13px;
             font-weight: 700;
-            margin-bottom: 19px;
+            margin-bottom: 20px;
         }
 
-        .leader-info p {
+        .founder-info p {
             color: var(--muted);
             font-size: 14px;
         }
@@ -464,20 +512,20 @@
         /* CTA */
 
         .cta-section {
-            padding: 75px 0;
+            padding: 80px 0;
             background: linear-gradient(110deg, #101d35, #1b3456);
             text-align: center;
         }
 
         .cta-section h2 {
             color: white;
-            font-size: clamp(29px, 4vw, 40px);
-            margin-bottom: 14px;
+            font-size: clamp(29px, 4vw, 41px);
+            margin-bottom: 15px;
         }
 
         .cta-section p {
-            color: #c6d0df;
-            max-width: 590px;
+            color: #c5d0df;
+            max-width: 600px;
             margin: 0 auto 28px;
             font-size: 15px;
         }
@@ -485,8 +533,8 @@
         .primary-button {
             display: inline-block;
             background: var(--gold);
-            color: #111d30;
-            padding: 14px 27px;
+            color: #101d35;
+            padding: 14px 28px;
             border-radius: 7px;
             font-size: 14px;
             font-weight: 800;
@@ -508,21 +556,21 @@
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr;
-            gap: 55px;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 38px;
             padding-bottom: 45px;
         }
 
         .footer-brand p {
             color: #9eabbc;
-            font-size: 14px;
-            max-width: 340px;
+            font-size: 13px;
+            max-width: 310px;
             margin-top: 19px;
         }
 
         .footer-column h4 {
             color: white;
-            font-size: 15px;
+            font-size: 14px;
             margin-bottom: 20px;
         }
 
@@ -550,21 +598,25 @@
 
         /* RESPONSIVE */
 
-        @media (max-width: 900px) {
+        @media (max-width: 1000px) {
             .nav-links {
-                gap: 17px;
+                gap: 16px;
             }
 
-            .intro-grid {
-                gap: 35px;
+            .nav-links a {
+                font-size: 12px;
             }
 
-            .values-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .footer-grid {
+                grid-template-columns: 1.4fr 1fr 1fr;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
             }
         }
 
-        @media (max-width: 700px) {
+        @media (max-width: 760px) {
             .navbar {
                 min-height: 72px;
             }
@@ -580,7 +632,7 @@
                 left: 0;
                 width: 100%;
                 background: var(--navy);
-                padding: 20px 5% 25px;
+                padding: 22px 5% 26px;
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 19px;
@@ -592,11 +644,7 @@
             }
 
             .nav-links a {
-                font-size: 15px;
-            }
-
-            .logo {
-                font-size: 19px;
+                font-size: 14px;
             }
 
             .hero {
@@ -607,20 +655,21 @@
                 padding: 70px 0;
             }
 
-            .hero p {
-                font-size: 15px;
-            }
-
             .section {
                 padding: 65px 0;
             }
 
-            .intro-grid {
+            .about-grid {
                 grid-template-columns: 1fr;
+                gap: 35px;
             }
 
-            .intro-visual {
-                min-height: 300px;
+            .about-visual {
+                min-height: 310px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
             }
 
             .purpose-grid {
@@ -628,19 +677,19 @@
             }
 
             .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .founder-grid {
                 grid-template-columns: 1fr;
             }
 
-            .leader-card {
-                grid-template-columns: 1fr;
+            .founder-image {
+                min-height: 240px;
             }
 
-            .leader-placeholder {
-                min-height: 220px;
-            }
-
-            .leader-info {
-                padding: 28px;
+            .founder-info {
+                padding: 30px;
             }
 
             .footer-grid {
@@ -651,23 +700,32 @@
             .footer-brand {
                 grid-column: 1 / -1;
             }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 18px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px 18px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
 
             .footer-bottom {
                 flex-direction: column;
             }
-        }
 
-        @media (max-width: 420px) {
-            .footer-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-brand {
-                grid-column: auto;
-            }
-
-            .hero h1 {
-                font-size: 39px;
+            .purpose-card {
+                padding: 29px;
             }
         }
     </style>
@@ -675,25 +733,28 @@
 
 <body>
 
+    <!-- HEADER -->
+
     <header>
         <div class="container navbar">
 
             <a href="index.html" class="logo">
-                <span class="logo-mark">G</span>
-                <span>GROWW<span>EA</span></span>
+                <span class="logo-symbol">G</span>
+                <span class="logo-name">GROWW<span>EA</span></span>
             </a>
 
             <nav class="nav-links" id="navLinks">
                 <a href="index.html">Home</a>
                 <a href="about.html" class="active">About Us</a>
-                <a href="services.html">Services</a>
+                <a href="investments.html">Investments</a>
+                <a href="markets.html">Markets</a>
+                <a href="insights.html">Insights</a>
                 <a href="contact.html">Contact</a>
-                <a href="login.html">Login</a>
             </nav>
 
             <div class="nav-actions">
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
-                <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
             </div>
 
         </div>
@@ -705,68 +766,149 @@
 
         <section class="hero">
             <div class="container">
+
                 <div class="hero-content">
-                    <div class="eyebrow">About Growwea Investments</div>
+
+                    <div class="eyebrow">Discover Growwea</div>
 
                     <h1>
-                        Building a Future Through
-                        <span>Strategic Investing.</span>
+                        About <span>Growwea</span> Investments
                     </h1>
 
-                    <p>
-                        We are driven by the belief that informed financial decisions
-                        and a long-term perspective can create meaningful opportunities
-                        for individuals and businesses.
+                    <p class="hero-description">
+                        Exploring financial markets, investment opportunities,
+                        and the ideas shaping the global financial landscape.
                     </p>
 
                     <div class="breadcrumb">
-                        Home <span>/</span> About Us
+                        <a href="index.html">Home</a>
+                        <span>/</span>
+                        About Us
                     </div>
+
                 </div>
+
             </div>
         </section>
 
-        <!-- INTRODUCTION -->
+        <!-- ABOUT INTRODUCTION -->
 
         <section class="section">
-            <div class="container intro-grid">
+            <div class="container about-grid">
 
                 <div>
+
                     <div class="section-label">Who We Are</div>
 
                     <h2 class="section-heading">
-                        A Forward-Thinking Approach to Investments
+                        Understanding Markets. Exploring Opportunities.
                     </h2>
 
                     <p class="section-text">
-                        Growwea Investments is built around a commitment to thoughtful
-                        financial growth, strategic opportunities, and a professional
-                        approach to investment management.
+                        Growwea Investments is a financial-information and
+                        investment education brand focused on exploring
+                        opportunities across international financial markets.
                     </p>
 
                     <p class="section-text">
-                        We believe that successful investing requires more than
-                        ambition. It requires discipline, careful decision-making,
-                        consistency, and a clear understanding of long-term objectives.
+                        Our interests span major financial markets across the
+                        United States, Europe, and developed Asian economies.
+                        We explore market developments, financial instruments,
+                        economic trends, and the factors influencing investment
+                        decisions around the world.
                     </p>
 
                     <p class="section-text">
-                        Our approach is centred on building lasting relationships,
-                        maintaining a strong sense of responsibility, and creating
-                        an environment where investment goals can be pursued with
-                        confidence and clarity.
+                        Through accessible information and market-focused
+                        content, Growwea aims to make complex financial topics
+                        easier to understand while encouraging a thoughtful
+                        approach to financial knowledge.
+                    </p>
+
+                </div>
+
+                <div class="about-visual">
+
+                    <div class="visual-content">
+
+                        <div class="visual-mark">G</div>
+
+                        <h3>Knowledge. Perspective. Growth.</h3>
+
+                        <p>
+                            Exploring the financial world through information,
+                            education, and a global perspective.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- OUR FOCUS -->
+
+        <section class="section profile-section">
+            <div class="container">
+
+                <div class="center-heading">
+                    <div class="section-label">Our Focus</div>
+
+                    <h2 class="section-heading">
+                        What We Do
+                    </h2>
+
+                    <p class="section-text">
+                        Our work centres on financial knowledge, market
+                        information, and understanding the forces that shape
+                        investment opportunities.
                     </p>
                 </div>
 
-                <div class="intro-visual">
-                    <div class="visual-content">
-                        <div class="visual-symbol">G</div>
-                        <h3>Growth With Purpose</h3>
+                <div class="profile-grid">
+
+                    <div class="profile-card">
+
+                        <div class="profile-icon">◈</div>
+
+                        <h3>Financial Education</h3>
+
                         <p>
-                            Focused on strategic thinking, responsible decisions,
-                            and opportunities for the future.
+                            Making financial concepts, investment principles,
+                            and market terminology easier to understand.
                         </p>
+
                     </div>
+
+                    <div class="profile-card">
+
+                        <div class="profile-icon">⌁</div>
+
+                        <h3>Market Insights</h3>
+
+                        <p>
+                            Exploring developments across international
+                            financial markets and the economic factors
+                            influencing them.
+                        </p>
+
+                    </div>
+
+                    <div class="profile-card">
+
+                        <div class="profile-icon">↗</div>
+
+                        <h3>Investment Research</h3>
+
+                        <p>
+                            Examining financial instruments, market sectors,
+                            and investment-related topics to support
+                            informed understanding.
+                        </p>
+
+                    </div>
+
                 </div>
 
             </div>
@@ -774,40 +916,55 @@
 
         <!-- MISSION AND VISION -->
 
-        <section class="section purpose-section">
+        <section class="section">
             <div class="container">
 
                 <div class="center-heading">
-                    <div class="section-label">Our Purpose</div>
-                    <h2 class="section-heading">What Drives Us</h2>
+
+                    <div class="section-label">Our Direction</div>
+
+                    <h2 class="section-heading">
+                        Our Mission & Vision
+                    </h2>
+
                     <p class="section-text">
-                        Our mission and vision shape the principles behind everything
-                        we aim to accomplish.
+                        The ideas that shape our purpose and guide the
+                        direction of Growwea Investments.
                     </p>
+
                 </div>
 
                 <div class="purpose-grid">
 
                     <div class="purpose-card">
-                        <div class="purpose-icon">◎</div>
-                        <h3>Our Mission</h3>
+
+                        <div class="purpose-number">01 / OUR MISSION</div>
+
+                        <h3>Making Financial Knowledge Accessible</h3>
+
                         <p>
-                            To provide a professional investment experience built
-                            around strategic thinking, responsible financial practices,
-                            transparency, and a commitment to helping individuals
-                            pursue their financial objectives.
+                            Our mission is to make financial information
+                            more accessible and understandable by exploring
+                            investment concepts, global markets, and
+                            financial developments through clear,
+                            informative content.
                         </p>
+
                     </div>
 
                     <div class="purpose-card">
-                        <div class="purpose-icon">◇</div>
-                        <h3>Our Vision</h3>
+
+                        <div class="purpose-number">02 / OUR VISION</div>
+
+                        <h3>A Globally Recognised Financial Brand</h3>
+
                         <p>
-                            To become a recognised name in the investment industry,
-                            known for professionalism, innovation, lasting
-                            relationships, and a forward-looking approach to
-                            financial opportunities.
+                            Our vision is to build a respected financial
+                            information and investment education brand
+                            recognised for quality, clarity, consistency,
+                            and a strong international perspective.
                         </p>
+
                     </div>
 
                 </div>
@@ -815,114 +972,133 @@
             </div>
         </section>
 
-        <!-- CORE VALUES -->
+        <!-- OUR VALUES -->
 
-        <section class="section">
+        <section class="section values-section">
             <div class="container">
 
                 <div class="center-heading">
-                    <div class="section-label">Our Foundation</div>
-                    <h2 class="section-heading">The Values Behind Our Approach</h2>
+
+                    <div class="section-label">What We Stand For</div>
+
+                    <h2 class="section-heading">
+                        Our Core Values
+                    </h2>
+
                     <p class="section-text">
-                        The principles that guide our decisions and define the
-                        standards we strive to maintain.
+                        The principles that influence our work,
+                        communication, and long-term direction.
                     </p>
+
                 </div>
 
                 <div class="values-grid">
 
                     <div class="value-card">
-                        <div class="value-number">01 / INTEGRITY</div>
+                        <div class="value-number">01</div>
                         <h3>Integrity</h3>
                         <p>
-                            We place importance on honesty, accountability,
-                            and responsible conduct in our business relationships.
+                            Maintaining honesty and responsibility
+                            in the way we communicate and operate.
                         </p>
                     </div>
 
                     <div class="value-card">
-                        <div class="value-number">02 / TRANSPARENCY</div>
-                        <h3>Transparency</h3>
+                        <div class="value-number">02</div>
+                        <h3>Knowledge</h3>
                         <p>
-                            We value clear communication and an open approach
-                            to the relationships we build.
+                            Encouraging continuous learning and a
+                            deeper understanding of financial markets.
                         </p>
                     </div>
 
                     <div class="value-card">
-                        <div class="value-number">03 / INNOVATION</div>
+                        <div class="value-number">03</div>
+                        <h3>Clarity</h3>
+                        <p>
+                            Presenting financial topics in a clear,
+                            accessible, and understandable manner.
+                        </p>
+                    </div>
+
+                    <div class="value-card">
+                        <div class="value-number">04</div>
                         <h3>Innovation</h3>
                         <p>
-                            We embrace new ideas and evolving approaches
-                            that can help us move forward.
+                            Embracing new ideas, technologies, and
+                            approaches to financial information.
                         </p>
                     </div>
 
                     <div class="value-card">
-                        <div class="value-number">04 / DISCIPLINE</div>
-                        <h3>Discipline</h3>
+                        <div class="value-number">05</div>
+                        <h3>Consistency</h3>
                         <p>
-                            We believe consistency and thoughtful decision-making
-                            are essential to pursuing long-term objectives.
+                            Remaining committed to quality,
+                            improvement, and purposeful work.
                         </p>
                     </div>
 
                     <div class="value-card">
-                        <div class="value-number">05 / EXCELLENCE</div>
-                        <h3>Excellence</h3>
+                        <div class="value-number">06</div>
+                        <h3>Global Perspective</h3>
                         <p>
-                            We strive to maintain high standards in our
-                            operations, communication, and service.
-                        </p>
-                    </div>
-
-                    <div class="value-card">
-                        <div class="value-number">06 / COMMITMENT</div>
-                        <h3>Commitment</h3>
-                        <p>
-                            We are committed to continuous improvement
-                            and building meaningful, lasting relationships.
+                            Looking beyond borders to understand
+                            international markets and economic trends.
                         </p>
                     </div>
 
                 </div>
+
             </div>
         </section>
 
-        <!-- LEADERSHIP -->
+        <!-- FOUNDER -->
 
-        <section class="section leadership-section">
+        <section class="section">
             <div class="container">
 
                 <div class="center-heading">
+
                     <div class="section-label">Leadership</div>
-                    <h2 class="section-heading">Meet Our Founder</h2>
+
+                    <h2 class="section-heading">
+                        Meet Our Founder
+                    </h2>
+
                     <p class="section-text">
-                        The leadership behind the vision and direction
+                        The person behind the vision and direction
                         of Growwea Investments.
                     </p>
+
                 </div>
 
-                <div class="leader-card">
+                <div class="founder-grid">
 
-                    <div class="leader-placeholder">
-                        G
+                    <div class="founder-image">
+                        A
                     </div>
 
-                    <div class="leader-info">
-                        <div class="section-label">Founder & Leadership</div>
+                    <div class="founder-info">
+
+                        <div class="section-label">Founder</div>
+
                         <h3>Adams Jackson</h3>
-                        <div class="leader-title">
+
+                        <div class="founder-role">
                             Founder & Chief Executive Officer
                         </div>
 
                         <p>
-                            Adams Jackson founded Growwea Investments with a
-                            forward-looking vision focused on financial opportunities,
-                            strategic growth, and building a professional investment
-                            organisation. His leadership reflects a commitment to
-                            developing the company's vision and long-term direction.
+                            Adams Jackson founded Growwea Investments with
+                            a vision to build a financial-information and
+                            investment education brand with an international
+                            outlook. His direction centres on financial
+                            knowledge, global market awareness, and making
+                            investment-related information accessible
+                            to a wider audience.
                         </p>
+
                     </div>
 
                 </div>
@@ -935,15 +1111,16 @@
         <section class="cta-section">
             <div class="container">
 
-                <h2>Let's Build Towards the Future</h2>
+                <h2>Explore the World of Finance With Us</h2>
 
                 <p>
-                    Discover more about Growwea Investments and connect
-                    with our team to learn about our approach.
+                    Discover our financial insights, explore international
+                    markets, and learn more about the topics shaping
+                    the global financial landscape.
                 </p>
 
-                <a href="contact.html" class="primary-button">
-                    Get in Touch
+                <a href="insights.html" class="primary-button">
+                    Explore Our Insights
                 </a>
 
             </div>
@@ -954,51 +1131,77 @@
     <!-- FOOTER -->
 
     <footer>
+
         <div class="container">
 
             <div class="footer-grid">
 
                 <div class="footer-brand">
+
                     <a href="index.html" class="logo">
-                        <span class="logo-mark">G</span>
-                        <span>GROWW<span>EA</span></span>
+                        <span class="logo-symbol">G</span>
+                        <span class="logo-name">GROWW<span>EA</span></span>
                     </a>
 
                     <p>
-                        A forward-thinking investment organisation focused
-                        on strategic opportunities, responsible practices,
-                        and long-term growth.
+                        Growwea Investments is a financial-information
+                        and investment education brand focused on
+                        international financial markets.
                     </p>
+
                 </div>
 
                 <div class="footer-column">
-                    <h4>Quick Links</h4>
+
+                    <h4>Company</h4>
+
                     <a href="index.html">Home</a>
                     <a href="about.html">About Us</a>
-                    <a href="services.html">Services</a>
                     <a href="contact.html">Contact</a>
+                    <a href="faq.html">FAQs</a>
+
                 </div>
 
                 <div class="footer-column">
-                    <h4>Account</h4>
-                    <a href="login.html">Login</a>
-                    <a href="register.html">Create Account</a>
-                    <a href="dashboard.html">Dashboard</a>
-                    <a href="contact.html">Get Support</a>
+
+                    <h4>Resources</h4>
+
+                    <a href="investments.html">Investments</a>
+                    <a href="markets.html">Markets</a>
+                    <a href="insights.html">Insights</a>
+                    <a href="article.html">Articles</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Legal</h4>
+
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                    <a href="risk-disclosure.html">Risk Disclosure</a>
+
                 </div>
 
             </div>
 
             <div class="footer-bottom">
-                <p>© <span id="currentYear"></span> Growwea Investments. All rights reserved.</p>
-                <p>Designed for a forward-looking future.</p>
+
+                <p>
+                    © <span id="currentYear"></span> Growwea Investments.
+                    All rights reserved.
+                </p>
+
+                <p>Building a global financial perspective.</p>
+
             </div>
 
         </div>
+
     </footer>
 
     <script>
-        // Mobile Navigation
+        // MOBILE NAVIGATION
 
         const menuToggle = document.getElementById("menuToggle");
         const navLinks = document.getElementById("navLinks");
@@ -1017,7 +1220,7 @@
             });
         });
 
-        // Theme Management
+        // DARK AND LIGHT MODE
 
         const themeToggle = document.getElementById("themeToggle");
 
@@ -1032,17 +1235,20 @@
         }
 
         const savedTheme = localStorage.getItem("growwea_theme") || "light";
+
         applyTheme(savedTheme);
 
         themeToggle.addEventListener("click", function () {
             const isDark = document.body.classList.contains("dark-mode");
+
             const newTheme = isDark ? "light" : "dark";
 
             localStorage.setItem("growwea_theme", newTheme);
+
             applyTheme(newTheme);
         });
 
-        // Current Year
+        // CURRENT YEAR
 
         document.getElementById("currentYear").textContent =
             new Date().getFullYear();
