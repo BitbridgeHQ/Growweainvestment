@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152c">
+<title>Growwea Investments | Building Wealth Through Opportunity</title>
+<meta name="description" content="Explore global financial markets, investment education and insights into international investment opportunities with Growwea Investments.">
+<meta name="keywords" content="Growwea Investments, global investments, US stocks, ETFs, international markets, investment education">
+<meta name="author" content="Growwea Investments">
+<meta property="og:title" content="Growwea Investments">
+<meta property="og:description" content="Discover global opportunities. Build a stronger financial future.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githubusercontent.com/BitbridgeHQ/Chatprofilepic/refs/heads/main/609C7742-AB70-4339-BA6D-FDF67B30D1F8.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ================================
+   GLOBAL VARIABLES
+================================ */
+:root {
+    --primary: #102d59;
+    --primary-light: #19477e;
+    --gold: #d5a94e;
+    --gold-light: #f0cc7a;
+    --background: #ffffff;
+    --surface: #f5f7fa;
+    --surface-two: #edf1f6;
+    --text: #17243a;
+    --muted: #718096;
+    --border: #e6eaf0;
+    --footer: #07152c;
+    --white: #ffffff;
+    --shadow: 0 15px 50px rgba(16,45,89,0.08);
+    --radius: 18px;
+}
+[data-theme="dark"] {
+    --background: #091426;
+    --surface: #101f35;
+    --surface-two: #172941;
+    --text: #f1f5fb;
+    --muted: #a1aec0;
+    --border: #263850;
+    --footer: #050e1c;
+    --shadow: 0 15px 50px rgba(0,0,0,0.2);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background .3s, color .3s;
+    overflow-x: hidden;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+button, input, select, textarea {
+    font: inherit;
+}
+button {
+    cursor: pointer;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+.section {
+    padding: 105px 0;
+}
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--gold);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+.section-label::before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: var(--gold);
+}
+.section-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+.section-description {
+    color: var(--muted);
+    max-width: 590px;
+    margin-top: 17px;
+    font-size: 15px;
+}
+.center-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+.center-heading .section-description {
+    margin-left: auto;
+    margin-right: auto;
+}
+.gold-text {
+    color: var(--gold);
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: .3s;
+    border: none;
+}
+.btn-primary {
+    background: var(--gold);
+    color: #10213b;
+}
+.btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+}
+.btn-outline {
+    border: 1px solid rgba(255,255,255,.5);
+    color: white;
+}
+.btn-outline:hover {
+    background: white;
+    color: var(--primary);
+}
+/* ================================
+   TOP BAR
+================================ */
+.topbar {
+    background: #07152c;
+    color: #dce5f1;
+    padding: 9px 0;
+    font-size: 11px;
+}
+.topbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+.topbar-right {
+    display: flex;
+    gap: 22px;
+}
+.topbar a:hover {
+    color: var(--gold);
+}
+/* ================================
+   NAVIGATION
+================================ */
+.navbar {
+    background: var(--background);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+    transition: .3s;
+}
+.nav-inner {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.brand img {
+    width: 49px;
+    height: 49px;
+    object-fit: contain;
+}
+.brand-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.5px;
+}
+.brand-name span {
+    display: block;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 4px;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+.nav-links a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: .2s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+.icon-btn {
+    width: 37px;
+    height: 37px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+.language-select {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    outline: none;
+    max-width: 95px;
+}
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 26px;
+}
+/* ================================
+   HERO
+================================ */
+.hero {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    background:
+    linear-gradient(90deg, rgba(5,17,38,.97) 0%, rgba(5,17,38,.86) 47%, rgba(5,17,38,.35) 100%),
+    url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -150px;
+    bottom: -250px;
+    width: 600px;
+    height: 600px;
+    border: 1px solid rgba(213,169,78,.2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 55px rgba(213,169,78,.04),
+                0 0 0 110px rgba(213,169,78,.03);
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    padding: 110px 0;
+    animation: fadeUp 1s ease;
+}
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(213,169,78,.5);
+    padding: 8px 15px;
+    border-radius: 30px;
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+}
+.hero-tag span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(42px, 6.5vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    font-weight: 800;
+    max-width: 750px;
+}
+.hero h1 span {
+    color: var(--gold);
+}
+.hero-description {
+    color: #c1ccdc;
+    max-width: 540px;
+    margin: 25px 0 32px;
+    font-size: 15px;
+    line-height: 1.9;
+}
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.hero-bottom {
+    margin-top: 65px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    display: flex;
+    gap: 45px;
+    flex-wrap: wrap;
+}
+.hero-bottom div strong {
+    display: block;
+    font-family: 'Manrope';
+    font-size: 17px;
+}
+.hero-bottom div small {
+    color: #a9b7ca;
+    font-size: 10px;
+}
+/* ================================
+   TRUST STRIP
+================================ */
+.trust-strip {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+}
+.trust-item {
+    padding: 27px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    border-right: 1px solid var(--border);
+}
+.trust-item:last-child {
+    border: none;
+}
+.trust-icon {
+    font-size: 25px;
+    color: var(--gold);
+}
+.trust-item strong {
+    display: block;
+    font-size: 12px;
+}
+.trust-item small {
+    color: var(--muted);
+    font-size: 10px;
+}
+/* ================================
+   INTRODUCTION
+================================ */
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+.intro-image {
+    position: relative;
+}
+.intro-image img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+.intro-badge {
+    position: absolute;
+    bottom: -25px;
+    right: -20px;
+    background: var(--primary);
+    color: white;
+    padding: 25px;
+    border-bottom: 4px solid var(--gold);
+}
+.intro-badge strong {
+    display: block;
+    font-family: 'Manrope';
+    font-size: 27px;
+}
+.intro-badge small {
+    font-size: 10px;
+    color: #ccd6e5;
+}
+.intro-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 20px;
+}
+.intro-list {
+    list-style: none;
+    margin: 25px 0 30px;
+}
+.intro-list li {
+    padding: 9px 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+.intro-list li span {
+    color: var(--gold);
+    margin-right: 10px;
+}
+/* ================================
+   MARKET OVERVIEW
+================================ */
+.market-section {
+    background: var(--surface);
+}
+.market-cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+.market-card {
+    padding: 27px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: .3s;
+}
+.market-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+.market-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.market-symbol {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-two);
+    color: var(--gold);
+    font-weight: 800;
+    border-radius: 10px;
+}
+.market-card h3 {
+    font-family: 'Manrope';
+    font-size: 15px;
+    margin: 20px 0 7px;
+}
+.market-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+.market-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 25px;
+}
+/* ================================
+   CHART
+================================ */
+.chart-section {
+    background: var(--background);
+}
+.chart-layout {
+    display: grid;
+    grid-template-columns: 1.5fr .8fr;
+    gap: 25px;
+    align-items: stretch;
+}
+.chart-box {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 28px;
+    border-radius: 14px;
+}
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+.chart-header h3 {
+    font-family: 'Manrope';
+    font-size: 17px;
+}
+.chart-header p {
+    color: var(--muted);
+    font-size: 11px;
+}
+.chart-periods {
+    display: flex;
+    gap: 5px;
+}
+.chart-periods button {
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+.chart-periods button.active {
+    background: var(--primary);
+    color: white;
+}
+.chart-svg {
+    width: 100%;
+    overflow: visible;
+}
+.chart-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.chart-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 17px;
+}
+.chart-stat small {
+    color: var(--muted);
+    font-size: 10px;
+}
+.chart-stat strong {
+    display: block;
+    font-family: 'Manrope';
+    font-size: 22px;
+    margin-top: 7px;
+}
+.chart-stat p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+.chart-disclaimer {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 17px;
+}
+/* ================================
+   INVESTMENT CATEGORIES
+================================ */
+.investment-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+.investment-card {
+    border: 1px solid var(--border);
+    background: var(--background);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+.investment-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+.investment-card img {
+    height: 190px;
+    width: 100%;
+    object-fit: cover;
+}
+.investment-card-content {
+    padding: 23px;
+}
+.investment-card-content span {
+    font-size: 9px;
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.investment-card-content h3 {
+    font-family: 'Manrope';
+    font-size: 16px;
+    margin: 9px 0;
+}
+.investment-card-content p {
+    font-size: 12px;
+    color: var(--muted);
+}
+.card-link {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 17px;
+}
+/* ================================
+   WHY CHOOSE US
+================================ */
+.why-section {
+    background: #091a32;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+.why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+.why-content .section-description {
+    color: #aebbd0;
+}
+.why-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 40px;
+}
+.why-item {
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 20px;
+}
+.why-item .icon {
+    color: var(--gold);
+    font-size: 24px;
+}
+.why-item h3 {
+    font-family: 'Manrope';
+    font-size: 14px;
+    margin: 10px 0;
+}
+.why-item p {
+    font-size: 11px;
+    color: #aebbd0;
+}
+.why-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+/* ================================
+   CEO
+================================ */
+.ceo-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 75px;
+    align-items: center;
+}
+.ceo-image {
+    position: relative;
+}
+.ceo-image img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+.ceo-image::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    right: -18px;
+    bottom: -18px;
+    border: 1px solid var(--gold);
+    z-index: -1;
+}
+.ceo-content h3 {
+    font-family: 'Manrope';
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+.ceo-title {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.ceo-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 22px;
+}
+/* ================================
+   INSIGHTS
+================================ */
+.insights-section {
+    background: var(--surface);
+}
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+.insight-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.insight-card img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+}
+.insight-content {
+    padding: 23px;
+}
+.insight-content small {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+}
+.insight-content h3 {
+    font-family: 'Manrope';
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 12px 0;
+}
+.insight-content p {
+    color: var(--muted);
+    font-size: 12px;
+}
+/* ================================
+   FAQ
+================================ */
+.faq-container {
+    max-width: 800px;
+    margin: auto;
+}
+.faq-item {
+    border-bottom: 1px solid var(--border);
+}
+.faq-question {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    padding: 22px 0;
+    font-weight: 700;
+    font-size: 14px;
+}
+.faq-answer {
+    display: none;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 0 0 20px;
+}
+.faq-item.open .faq-answer {
+    display: block;
+}
+.faq-item.open .faq-question span {
+    transform: rotate(45deg);
+}
+/* ================================
+   CONTACT
+================================ */
+.contact-section {
+    background: var(--surface);
+}
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 55px;
+}
+.contact-info {
+    background: #091a32;
+    color: white;
+    padding: 38px;
+    border-radius: 12px;
+}
+.contact-info h3 {
+    font-family: 'Manrope';
+    font-size: 25px;
+}
+.contact-info > p {
+    color: #aebbd0;
+    font-size: 13px;
+    margin-top: 15px;
+}
+.contact-detail {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    align-items: flex-start;
+}
+.contact-detail span {
+    color: var(--gold);
+    font-size: 20px;
+}
+.contact-detail strong {
+    display: block;
+    font-size: 12px;
+}
+.contact-detail small {
+    color: #aebbd0;
+    font-size: 11px;
+}
+.contact-form {
+    padding: 35px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.form-group {
+    margin-bottom: 19px;
+}
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 6px;
+    outline: none;
+    font-size: 12px;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+.form-group textarea {
+    height: 120px;
+    resize: vertical;
+}
+.form-status {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 15px;
+}
+/* ================================
+   CTA
+================================ */
+.cta {
+    padding: 75px 0;
+    background: linear-gradient(120deg,#102d59,#091a32);
+    color: white;
+    text-align: center;
+}
+.cta h2 {
+    font-family: 'Manrope';
+    font-size: clamp(27px,4vw,40px);
+}
+.cta p {
+    color: #b9c5d7;
+    font-size: 13px;
+    margin: 15px auto 25px;
+    max-width: 560px;
+}
+/* ================================
+   FOOTER
+================================ */
+.footer {
+    background: var(--footer);
+    color: white;
+    padding-top: 75px;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 55px;
+}
+.footer-brand img {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+    margin-bottom: 17px;
+}
+.footer-brand p {
+    color: #a8b5c8;
+    font-size: 12px;
+    max-width: 270px;
+}
+.footer-column h4 {
+    font-family: 'Manrope';
+    font-size: 13px;
+    margin-bottom: 23px;
+    color: var(--gold-light);
+}
+.footer-column a {
+    display: block;
+    color: #a8b5c8;
+    font-size: 11px;
+    margin-bottom: 13px;
+    transition: .2s;
+}
+.footer-column a:hover {
+    color: var(--gold);
+    padding-left: 4px;
+}
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding: 23px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #8796aa;
+    font-size: 10px;
+}
+.footer-disclaimer {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 22px 0;
+    color: #8291a6;
+    font-size: 10px;
+    line-height: 1.8;
+}
+/* ================================
+   ANIMATIONS
+================================ */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* ================================
+   RESPONSIVE
+================================ */
+@media(max-width:1050px) {
+    .nav-links {
+        gap: 15px;
+    }
+    .nav-links a {
+        font-size: 11px;
+    }
+    .intro-grid,
+    .why-grid,
+    .ceo-grid {
+        gap: 40px;
+    }
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+@media(max-width:850px) {
+    .menu-toggle {
+        display: block;
+    }
+    .nav-links {
+        position: absolute;
+        top: 88px;
+        left: 0;
+        right: 0;
+        background: var(--background);
+        border-bottom: 1px solid var(--border);
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px 5%;
+        gap: 0;
+    }
+    .nav-links.show {
+        display: flex;
+    }
+    .nav-links a {
+        padding: 13px 0;
+        width: 100%;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+    .nav-inner {
+        min-height: 78px;
+    }
+    .hero {
+        min-height: 600px;
+    }
+    .market-cards,
+    .investment-grid,
+    .insights-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .intro-grid,
+    .why-grid,
+    .ceo-grid,
+    .chart-layout,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .why-image {
+        order: -1;
+    }
+    .ceo-image {
+        max-width: 500px;
+    }
+}
+@media(max-width:550px) {
+    .container {
+        width: 91%;
+    }
+    .section {
+        padding: 75px 0;
+    }
+    .topbar-right {
+        display: none;
+    }
+    .brand img {
+        width: 41px;
+        height: 41px;
+    }
+    .brand-name {
+        font-size: 14px;
+    }
+    .language-select {
+        max-width: 75px;
+        font-size: 10px;
+    }
+    .nav-actions {
+        gap: 7px;
+    }
+    .hero {
+        min-height: 650px;
+        background-position: 60% center;
+    }
+    .hero h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+    .hero-bottom {
+        gap: 25px;
+    }
+    .trust-grid {
+        grid-template-columns: 1fr;
+    }
+    .trust-item {
+        justify-content: flex-start;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-left: 25px;
+    }
+    .market-cards,
+    .investment-grid,
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+    .intro-image img,
+    .why-image img,
+    .ceo-image img {
+        height: 330px;
+    }
+    .intro-badge {
+        right: 0;
+    }
+    .why-items {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+    .chart-box {
+        padding: 17px;
+    }
+    .chart-header {
+        flex-direction: column;
+    }
+    .chart-stat strong {
+        font-size: 18px;
+    }
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .contact-form,
+    .contact-info {
+        padding: 24px;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+    .footer-brand {
+        grid-column: 1/-1;
+    }
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+<body>
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="container topbar-inner">
+        <div>Global financial markets & investment insights</div>
+    <div class="topbar-right">
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+        <span>United States</span>
+    </div>
+</div>
+</div>
+<!-- NAVIGATION -->
+<header class="navbar">
+<div class="container nav-inner">
+    <a href="index.html" class="brand">
+        <img src="https://raw.githubusercontent.com/BitbridgeHQ/Chatprofilepic/refs/heads/main/609C7742-AB70-4339-BA6D-FDF67B30D1F8.png" alt="Growwea Investments Logo">
+        <div class="brand-name">
+            GROWWЕA
+            <span>INVESTMENTS</span>
+        </div>
+    </a>
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About us</a>
+        <a href="investments.html">Investments</a>
+        <a href="markets.html">Markets</a>
+        <a href="insights.html">Insights</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+        <select class="language-select" id="languageSelect" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="pt">Português</option>
+            <option value="ar">العربية</option>
+        </select>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+            ☾
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+            ☰
+        </button>
+    </div>
+</div>
+</header>
+<main>
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+    <div class="hero-content">
+        <div class="hero-tag">
+            <span></span>
+            A GLOBAL PERSPECTIVE ON INVESTING
+        </div>
+        <h1>
+            Discover global opportunities.
+            <span>Build your future.</span>
+        </h1>
+        <p class="hero-description">
+            Explore the evolving world of international financial markets.
+            Discover investment knowledge, market insights and perspectives
+            designed to help you make more informed financial decisions.
+        </p>
+        <div class="hero-buttons">
+            <a href="investments.html" class="btn btn-primary">
+                Explore Investments →
+            </a>
+            <a href="about.html" class="btn btn-outline">
+                Discover Growwea
+            </a>
+        </div>
+        <div class="hero-bottom">
+            <div>
+                <strong>Global</strong>
+                <small>Investment perspective</small>
+            </div>
+            <div>
+                <strong>Research</strong>
+                <small>Market education</small>
+            </div>
+            <div>
+                <strong>Long-term</strong>
+                <small>Financial thinking</small>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+<!-- TRUST STRIP -->
+<section class="trust-strip">
+<div class="container trust-grid">
+    <div class="trust-item">
+        <span class="trust-icon">◎</span>
+        <div>
+            <strong>Global Market Focus</strong>
+            <small>Explore developed financial markets</small>
+        </div>
+    </div>
+    <div class="trust-item">
+        <span class="trust-icon">◇</span>
+        <div>
+            <strong>Informed Perspectives</strong>
+            <small>Knowledge-driven financial decisions</small>
+        </div>
+    </div>
+    <div class="trust-item">
+        <span class="trust-icon">↗</span>
+        <div>
+            <strong>Future Focused</strong>
+            <small>Understand long-term opportunities</small>
+        </div>
+    </div>
+</div>
+</section>
+<!-- INTRODUCTION -->
+<section class="section">
+<div class="container intro-grid">
+    <div class="intro-image reveal">
+        <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85"
+        alt="Modern international financial district">
+        <div class="intro-badge">
+            <strong>Global</strong>
+            <small>Markets. Knowledge. Opportunity.</small>
+        </div>
+    </div>
+    <div class="intro-content reveal">
+        <div class="section-label">WHO WE ARE</div>
+        <h2 class="section-title">
+            A broader perspective on the world of investments.
+        </h2>
+        <p>
+            Growwea Investments is a financial-information and investment
+            education brand focused on exploring opportunities across
+            international financial markets.
+        </p>
+        <p>
+            From the United States to other established economies, we
+            believe understanding markets, evaluating risks and thinking
+            long term are essential parts of financial decision-making.
+        </p>
+        <ul class="intro-list">
+            <li><span>✓</span> International market perspectives</li>
+            <li><span>✓</span> Investment education and insights</li>
+            <li><span>✓</span> Understanding different asset classes</li>
+            <li><span>✓</span> A long-term approach to financial knowledge</li>
+        </ul>
+        <a href="about.html" class="btn btn-primary">
+            Learn About Us →
+        </a>
+    </div>
+</div>
+</section>
+<!-- MARKET OVERVIEW -->
+<section class="section market-section">
+<div class="container">
+    <div class="center-heading">
+        <div class="section-label">GLOBAL FINANCIAL LANDSCAPE</div>
+        <h2 class="section-title">
+            Explore the world's financial markets.
+        </h2>
+        <p class="section-description">
+            Discover established financial markets and the different
+            investment instruments available across developed economies.
+        </p>
+    </div>
+    <div class="market-cards">
+        <div class="market-card reveal">
+            <div class="market-card-top">
+                <div class="market-symbol">$</div>
+                <span class="gold-text">USA</span>
+            </div>
+            <h3>United States Markets</h3>
+            <p>
+                Explore the US equity market, government securities,
+                exchange-traded funds and other financial instruments.
+            </p>
+        </div>
+        <div class="market-card reveal">
+            <div class="market-card-top">
+                <div class="market-symbol">EU</div>
+                <span class="gold-text">EUROPE</span>
+            </div>
+            <h3>European Markets</h3>
+            <p>
+                Learn about established European exchanges, fixed-income
+                markets and international investment opportunities.
+            </p>
+        </div>
+        <div class="market-card reveal">
+            <div class="market-card-top">
+                <div class="market-symbol">JP</div>
+                <span class="gold-text">ASIA</span>
+            </div>
+            <h3>Developed Asian Markets</h3>
+            <p>
+                Explore the financial markets of Japan, Singapore and
+                other developed Asian economies.
+            </p>
+        </div>
+    </div>
+    <p class="market-note">
+        Market categories are provided for educational purposes.
+        
+    </p>
+</div>
+</section>
+<!-- INVESTMENT GRAPH -->
+<section class="section chart-section">
+<div class="container">
+    <div class="center-heading">
+        <div class="section-label">MARKET VISUALIZATION</div>
+        <h2 class="section-title">
+            Understanding market movements.
+        </h2>
+        <p class="section-description">
+            Financial markets move through different cycles.
+            Understanding trends, volatility and market behaviour
+            is an important part of investment education.
+        </p>
+    </div>
+    <div class="chart-layout">
+        <div class="chart-box">
+            <div class="chart-header">
+                <div>
+                    <h3>Market Performance Overview</h3>
+<p>Global financial market trends</p>
+                </div>
+                <div class="chart-periods">
+                    <button class="active" data-period="1Y">1Y</button>
+                    <button data-period="6M">6M</button>
+                    <button data-period="3M">3M</button>
+                </div>
+            </div>
+            <svg class="chart-svg" viewBox="0 0 650 280" role="img" aria-label="Illustrative upward market trend chart">
+                <defs>
+                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#d5a94e" stop-opacity=".3"/>
+                        <stop offset="100%" stop-color="#d5a94e" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <g stroke="var(--border)" stroke-width="1">
+                    <line x1="45" y1="35" x2="625" y2="35"/>
+                    <line x1="45" y1="90" x2="625" y2="90"/>
+                    <line x1="45" y1="145" x2="625" y2="145"/>
+                    <line x1="45" y1="200" x2="625" y2="200"/>
+                    <line x1="45" y1="250" x2="625" y2="250"/>
+                </g>
+                <path id="chartArea"
+                d="M45 220 L110 195 L175 205 L240 160 L305 170 L370 120 L435 135 L500 80 L565 95 L625 35 L625 250 L45 250 Z"
+                fill="url(#chartGradient)"/>
+                <path id="chartLine"
+                d="M45 220 L110 195 L175 205 L240 160 L305 170 L370 120 L435 135 L500 80 L565 95 L625 35"
+                fill="none"
+                stroke="#d5a94e"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+                <circle id="chartPoint" cx="625" cy="35" r="6" fill="#d5a94e"/>
+                <g fill="var(--muted)" font-size="10">
+                    <text x="45" y="270">Start</text>
+                    <text x="180" y="270">Period 2</text>
+                    <text x="320" y="270">Period 3</text>
+                    <text x="460" y="270">Period 4</text>
+                    <text x="580" y="270">End</text>
+                </g>
+            </svg>
+            <p class="chart-disclaimer">
+    Market trend visualization. 
+</p>
+        </div>
+        <div class="chart-stats">
+            <div class="chart-stat">
+                <small>Market direction</small>
+                <strong>Variable</strong>
+                <p>Markets can rise or fall.</p>
+            </div>
+            <div class="chart-stat">
+                <small>Time horizon</small>
+                <strong>Long term</strong>
+                <p>Investment horizons differ.</p>
+            </div>
+            <div class="chart-stat">
+                <small>Risk exposure</small>
+                <strong>Varies</strong>
+                <p>Different assets carry different risks.</p>
+            </div>
+            <div class="chart-stat">
+                <small>Market research</small>
+                <strong>Essential</strong>
+                <p>Research before making decisions.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+<!-- INVESTMENT CATEGORIES -->
+<section class="section">
+<div class="container">
+    <div class="center-heading">
+        <div class="section-label">INVESTMENT LANDSCAPE</div>
+        <h2 class="section-title">
+            Explore different asset classes.
+        </h2>
+        <p class="section-description">
+            Learn about financial instruments commonly found in
+            established international investment markets.
+        </p>
+    </div>
+    <div class="investment-grid">
+        <article class="investment-card reveal">
+            <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=900&q=85" alt="Stock market trading screens">
+            <div class="investment-card-content">
+                <span>Equity markets</span>
+                <h3>Stocks & Equities</h3>
+                <p>
+                    Understand company shares, public markets,
+                    ownership and equity-market risk.
+                </p>
+                <a href="investments.html" class="card-link">Explore category →</a>
+            </div>
+        </article>
+        <article class="investment-card reveal">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85" alt="Financial analytics and data">
+            <div class="investment-card-content">
+                <span>Diversified funds</span>
+                <h3>Exchange-Traded Funds</h3>
+                <p>
+                    Learn how ETFs provide exposure to baskets
+                    of securities and market indices.
+                </p>
+                <a href="investments.html" class="card-link">Explore category →</a>
+            </div>
+        </article>
+        <article class="investment-card reveal">
+            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=85" alt="Financial documents">
+            <div class="investment-card-content">
+                <span>Fixed income</span>
+                <h3>US Treasury Securities</h3>
+                <p>
+                    Understand Treasury bills, notes, bonds
+                    and the relationship between yields and prices.
+                </p>
+                <a href="investments.html" class="card-link">Explore category →</a>
+            </div>
+        </article>
+        <article class="investment-card reveal">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="Modern real estate buildings">
+            <div class="investment-card-content">
+                <span>Real estate</span>
+                <h3>Real Estate Investment Trusts</h3>
+                <p>
+                    Discover how REITs provide exposure to
+                    income-producing real estate assets.
+                </p>
+                <a href="investments.html" class="card-link">Explore category →</a>
+            </div>
+        </article>
+        <article class="investment-card reveal">
+            <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=900&q=85" alt="International financial markets">
+            <div class="investment-card-content">
+                <span>Global diversification</span>
+                <h3>International Equities</h3>
+                <p>
+                    Explore opportunities and risks associated
+                    with investing across different countries.
+                </p>
+                <a href="investments.html" class="card-link">Explore category →</a>
+            </div>
+        </article>
+        <article class="investment-card reveal">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=85" alt="Financial market analysis">
+            <div class="investment-card-content">
+                <span>Market education</span>
+                <h3>Alternative Assets</h3>
+                <p>
+                    Learn about alternative asset categories,
+                    their potential uses and associated risks.
+                </p>
+                <a href="investments.html" class="card-link">Explore category →</a>
+            </div>
+        </article>
+    </div>
+</div>
+</section>
+<!-- WHY GROWWЕA -->
+<section class="section why-section">
+<div class="container why-grid">
+    <div class="why-content">
+        <div class="section-label">OUR APPROACH</div>
+        <h2 class="section-title">
+            Knowledge is the foundation of informed decisions.
+        </h2>
+        <p class="section-description">
+            Financial decisions deserve careful consideration.
+            We focus on helping visitors understand the wider
+            investment landscape through accessible information.
+        </p>
+        <div class="why-items">
+            <div class="why-item">
+                <div class="icon">◎</div>
+                <h3>Global Perspective</h3>
+                <p>Explore markets beyond geographical boundaries.</p>
+            </div>
+            <div class="why-item">
+                <div class="icon">◇</div>
+                <h3>Risk Awareness</h3>
+                <p>Understand that every investment carries risk.</p>
+            </div>
+            <div class="why-item">
+                <div class="icon">↗</div>
+                <h3>Long-Term Thinking</h3>
+                <p>Understand different financial horizons.</p>
+            </div>
+            <div class="why-item">
+                <div class="icon">⌕</div>
+                <h3>Research & Learning</h3>
+                <p>Make informed decisions through research.</p>
+            </div>
+        </div>
+    </div>
+    <div class="why-image reveal">
+        <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85"
+        alt="International business district">
+    </div>
+</div>
+</section>
+<!-- CEO SECTION -->
+<section class="section">
+<div class="container ceo-grid">
+    <div class="ceo-image reveal">
+        <img
+        src="https://raw.githubusercontent.com/BitbridgeHQ/Chatprofilepic/refs/heads/main/IMG_8434.jpeg"
+        alt="Adams Jackson, Founder and CEO of Growwea Investments">
+    </div>
+    <div class="ceo-content">
+        <div class="section-label">LEADERSHIP</div>
+        <h2 class="section-title">
+            Leadership with a vision for the future.
+        </h2>
+        <h3 style="margin-top:30px;">Adams Jackson</h3>
+        <div class="ceo-title">
+            Founder & Chief Executive Officer
+        </div>
+        <p>
+            As Founder and Chief Executive Officer of Growwea
+            Investments, Adams Jackson leads the company's vision
+            and strategic direction.
+        </p>
+        <p>
+            Growwea is built around an interest in global financial
+            markets, investment knowledge and the importance of
+            understanding opportunities in an increasingly
+            interconnected world.
+        </p>
+        <a href="about.html" class="btn btn-primary" style="margin-top:25px;">
+            More About Growwea →
+        </a>
+    </div>
+</div>
+</section>
+<!-- INSIGHTS -->
+<section class="section insights-section">
+<div class="container">
+    <div class="center-heading">
+        <div class="section-label">KNOWLEDGE & PERSPECTIVES</div>
+        <h2 class="section-title">
+            Insights into the world of finance.
+        </h2>
+        <p class="section-description">
+            Explore educational articles about international
+            financial markets, investing and economic developments.
+        </p>
+    </div>
+    <div class="insights-grid">
+        <article class="insight-card reveal">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=85" alt="Financial markets">
+            <div class="insight-content">
+                <small>MARKET EDUCATION</small>
+                <h3>Understanding How Global Financial Markets Work</h3>
+                <p>
+                    An introduction to the institutions, exchanges
+                    and financial instruments that connect markets.
+                </p>
+                <a href="insights.html" class="card-link">Read insights →</a>
+            </div>
+        </article>
+        <article class="insight-card reveal">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85" alt="Financial analysis">
+            <div class="insight-content">
+                <small>INVESTMENT KNOWLEDGE</small>
+                <h3>Why Diversification Matters in Investing</h3>
+                <p>
+                    Explore the concept of diversification and
+                    how different assets behave under market conditions.
+                </p>
+                <a href="insights.html" class="card-link">Read insights →</a>
+            </div>
+        </article>
+        <article class="insight-card reveal">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="International economy">
+            <div class="insight-content">
+                <small>GLOBAL ECONOMY</small>
+                <h3>Understanding the Relationship Between Interest Rates and Markets</h3>
+                <p>
+                    Discover how central-bank decisions can influence
+                    borrowing costs, bonds and financial markets.
+                </p>
+                <a href="insights.html" class="card-link">Read insights →</a>
+            </div>
+        </article>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+        <a href="insights.html" class="btn btn-primary">
+            Explore All Insights →
+        </a>
+    </div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="section">
+<div class="container">
+    <div class="center-heading">
+        <div class="section-label">FREQUENTLY ASKED QUESTIONS</div>
+        <h2 class="section-title">
+            Questions about Growwea.
+        </h2>
+        <p class="section-description">
+            Find answers to common questions about our website
+            and its financial information.
+        </p>
+    </div>
+    <div class="faq-container">
+        <div class="faq-item">
+            <button class="faq-question">
+                What is Growwea Investments?
+                <span>＋</span>
+            </button>
+            <div class="faq-answer">
+                Growwea Investments is a financial-information
+                and investment education brand focused on
+                international financial markets.
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                Which financial markets does Growwea cover?
+                <span>＋</span>
+            </button>
+            <div class="faq-answer">
+                Our educational content focuses on established
+                markets, including the United States, Europe
+                and developed Asian economies.
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                Does Growwea guarantee investment returns?
+                <span>＋</span>
+            </button>
+            <div class="faq-answer">
+                No. Financial markets involve risk, and no
+                investment return is guaranteed.
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                Can I contact Growwea?
+                <span>＋</span>
+            </button>
+            <div class="faq-answer">
+                Yes. You can reach us through the contact
+                page on this website.
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                Is the information on this website financial advice?
+                <span>＋</span>
+            </button>
+            <div class="faq-answer">
+                No. Website content is provided for general
+                educational and informational purposes only.
+                It should not be treated as personalized
+                investment advice.
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+<div class="container">
+    <div class="center-heading">
+        <div class="section-label">GET IN TOUCH</div>
+        <h2 class="section-title">
+            Let's start a conversation.
+        </h2>
+        <p class="section-description">
+            Have a question or want to learn more about
+            Growwea Investments? Send us a message.
+        </p>
+    </div>
+    <div class="contact-grid">
+        <div class="contact-info">
+            <h3>Contact Growwea</h3>
+            <p>
+                We welcome general enquiries and questions
+                about our company and published information.
+            </p>
+            <div class="contact-detail">
+                <span>⌖</span>
+                <div>
+                    <strong>Location</strong>
+                    <small>United States</small>
+                </div>
+            </div>
+            <div class="contact-detail">
+                <span>✉</span>
+                <div>
+                    <strong>Email</strong>
+                    <small>Official contact email to be published</small>
+                </div>
+            </div>
+            <div class="contact-detail">
+                <span>◷</span>
+                <div>
+                    <strong>Enquiries</strong>
+                    <small>Send us a message through the contact form.</small>
+                </div>
+            </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contactName">Full Name</label>
+                    <input type="text" id="contactName" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">Email Address</label>
+                    <input type="email" id="contactEmail" required placeholder="you@example.com">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="contactSubject">Subject</label>
+                <select id="contactSubject" required>
+                    <option value="">Select a subject</option>
+                    <option>General Enquiry</option>
+                    <option>Company Information</option>
+                    <option>Media Enquiry</option>
+                    <option>Partnership Enquiry</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="contactMessage">Your Message</label>
+                <textarea id="contactMessage" required placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">
+                Send Message →
+            </button>
+            <p class="form-status" id="formStatus" aria-live="polite">
+                Contact form demonstration. Message delivery will be enabled after connecting a form service.
+            </p>
+        </form>
+    </div>
+</div>
+</section>
+<!-- CTA -->
+<section class="cta">
+<div class="container">
+    <h2>Explore a world of financial possibilities.</h2>
+    <p>
+        Expand your knowledge, discover international markets
+        and develop a deeper understanding of investment opportunities.
+    </p>
+    <a href="investments.html" class="btn btn-primary">
+        Explore Investment Topics →
+    </a>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html">
+                <img
+                src="https://raw.githubusercontent.com/BitbridgeHQ/Chatprofilepic/refs/heads/main/609C7742-AB70-4339-BA6D-FDF67B30D1F8.png"
+                alt="Growwea Investments Logo">
+            </a>
+            <p>
+                Growwea Investments explores the world of
+                international financial markets through
+                investment education, research and insights.
+            </p>
+        </div>
+        <div class="footer-column">
+            <h4>Company</h4>
+            <a href="about.html">About Us</a>
+            <a href="about.html">Our Leadership</a>
+            <a href="investments.html">Investments</a>
+            <a href="markets.html">Global Markets</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="footer-column">
+            <h4>Resources</h4>
+            <a href="insights.html">Latest Insights</a>
+            <a href="article.html">Articles</a>
+            <a href="faq.html">FAQs</a>
+            <a href="markets.html">Market Education</a>
+        </div>
+        <div class="footer-column">
+            <h4>Legal</h4>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms & Conditions</a>
+            <a href="risk-disclosure.html">Risk Disclosure</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div>
+            © <span id="currentYear"></span> Growwea Investments.
+            All rights reserved.
+        </div>
+       
+    </div>
+</div>
+</footer>
+<script>
+/* ================================
+   MOBILE NAVIGATION
+================================ */
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
+    menuToggle.textContent =
+        navLinks.classList.contains("show") ? "✕" : "☰";
+});
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+    });
+});
+/* ================================
+   DARK AND LIGHT MODE
+================================ */
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+    localStorage.setItem("growwea_theme", theme);
+}
+const savedTheme = localStorage.getItem("growwea_theme") || "light";
+applyTheme(savedTheme);
+themeToggle.addEventListener("click", function() {
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+    applyTheme(currentTheme === "dark" ? "light" : "dark");
+});
+/* ================================
+   LANGUAGE SELECTOR
+================================ */
+const languageSelect = document.getElementById("languageSelect");
+const translations = {
+    en: {
+        home: "Home",
+        about: "About us",
+        investments: "Investments",
+        markets: "Markets",
+        insights: "Insights",
+        contact: "Contact"
+    },
+    es: {
+        home: "Inicio",
+        about: "Nosotros",
+        investments: "Inversiones",
+        markets: "Mercados",
+        insights: "Noticias",
+        contact: "Contacto"
+    },
+    fr: {
+        home: "Accueil",
+        about: "À propos",
+        investments: "Investissements",
+        markets: "Marchés",
+        insights: "Actualités",
+        contact: "Contact"
+    },
+    de: {
+        home: "Startseite",
+        about: "Über uns",
+        investments: "Investitionen",
+        markets: "Märkte",
+        insights: "Einblicke",
+        contact: "Kontakt"
+    },
+    pt: {
+        home: "Início",
+        about: "Sobre nós",
+        investments: "Investimentos",
+        markets: "Mercados",
+        insights: "Notícias",
+        contact: "Contato"
+    },
+    ar: {
+        home: "الرئيسية",
+        about: "من نحن",
+        investments: "الاستثمارات",
+        markets: "الأسواق",
+        insights: "المقالات",
+        contact: "اتصل بنا"
+    }
+};
+function applyLanguage(language) {
+    const dictionary = translations[language] || translations.en;
+    const navItems = document.querySelectorAll(".nav-links a");
+    const keys = [
+        "home",
+        "about",
+        "investments",
+        "markets",
+        "insights",
+        "contact"
+    ];
+    navItems.forEach((item, index) => {
+        item.textContent = dictionary[keys[index]];
+    });
+    document.documentElement.lang = language;
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+    localStorage.setItem("growwea_language", language);
+}
+const savedLanguage =
+    localStorage.getItem("growwea_language") || "en";
+languageSelect.value = savedLanguage;
+applyLanguage(savedLanguage);
+languageSelect.addEventListener("change", function() {
+    applyLanguage(this.value);
+});
+/* ================================
+   FAQ ACCORDION
+================================ */
+document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", function() {
+        const item = this.parentElement;
+        item.classList.toggle("open");
+    });
+});
+/* ================================
+   CHART INTERACTION
+================================ */
+const chartData = {
+    "1Y": "M45 220 L110 195 L175 205 L240 160 L305 170 L370 120 L435 135 L500 80 L565 95 L625 35",
+    "6M": "M45 225 L110 205 L175 185 L240 195 L305 145 L370 150 L435 110 L500 125 L565 65 L625 45",
+    "3M": "M45 215 L110 230 L175 175 L240 190 L305 125 L370 145 L435 105 L500 85 L565 95 L625 40"
+};
+document.querySelectorAll(".chart-periods button").forEach(button => {
+    button.addEventListener("click", function() {
+        document.querySelectorAll(".chart-periods button")
+            .forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
+        const path = chartData[this.dataset.period];
+        document.getElementById("chartLine").setAttribute("d", path);
+        document.getElementById("chartArea").setAttribute(
+            "d",
+            path + " L625 250 L45 250 Z"
+        );
+    });
+});
+/* ================================
+   CONTACT FORM FRONTEND
+================================ */
+const contactForm = document.getElementById("contactForm");
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    const status = document.getElementById("formStatus");
+    if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+    }
+    status.textContent =
+        "Thanks for reaching out to us. Our team will get back to you shortly.";
+    status.style.color = "#c58d28";
+});
+/* ================================
+   SCROLL ANIMATIONS
+================================ */
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+/* ================================
+   CURRENT YEAR
+================================ */
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+</script>
+</body>
+</html>
