@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101d35">
+    <title>Global Markets | Growwea Investments</title>
+
+    <style>
+        :root {
+            --navy: #101d35;
+            --navy-light: #192b49;
+            --gold: #c9a45c;
+            --gold-light: #e4cb98;
+            --background: #f7f8fa;
+            --surface: #ffffff;
+            --text: #202d42;
+            --muted: #718096;
+            --border: #e5e9ef;
+            --shadow: 0 15px 45px rgba(16, 29, 53, 0.07);
+        }
+
+        body.dark-mode {
+            --background: #0b1423;
+            --surface: #142139;
+            --text: #edf1f7;
+            --muted: #a5b1c2;
+            --border: #293951;
+            --shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1160px, 90%);
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .logo-symbol {
+            width: 39px;
+            height: 39px;
+            border: 2px solid var(--gold);
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            color: var(--gold-light);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .logo-name span {
+            color: var(--gold-light);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        .nav-links a {
+            color: #dce3ed;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold-light);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-toggle,
+        .menu-toggle {
+            width: 39px;
+            height: 39px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 9px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(110deg, rgba(10, 24, 46, 0.98), rgba(20, 43, 73, 0.91)),
+                var(--navy);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 510px;
+            height: 510px;
+            border: 1px solid rgba(201,164,92,0.25);
+            border-radius: 50%;
+            right: -130px;
+            top: -140px;
+            box-shadow:
+                0 0 0 45px rgba(201,164,92,0.035),
+                0 0 0 90px rgba(201,164,92,0.025);
+        }
+
+        .hero-content {
+            max-width: 760px;
+            position: relative;
+            z-index: 2;
+            padding: 85px 0;
+        }
+
+        .eyebrow {
+            color: var(--gold-light);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: clamp(39px, 6vw, 65px);
+            line-height: 1.12;
+            letter-spacing: -1.5px;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 span {
+            color: var(--gold-light);
+        }
+
+        .hero-description {
+            color: #cbd5e2;
+            max-width: 650px;
+            font-size: 16px;
+        }
+
+        .breadcrumb {
+            margin-top: 29px;
+            color: #aebbd0;
+            font-size: 13px;
+        }
+
+        .breadcrumb span {
+            color: var(--gold-light);
+            padding: 0 9px;
+        }
+
+        /* SECTION GENERAL */
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            color: #b18a49;
+            font-size: 12px;
+            letter-spacing: 2.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .section-heading {
+            font-size: clamp(29px, 4vw, 43px);
+            line-height: 1.2;
+            letter-spacing: -0.8px;
+            margin-bottom: 21px;
+            color: var(--text);
+        }
+
+        .section-text {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 17px;
+        }
+
+        .center-heading {
+            max-width: 700px;
+            margin: 0 auto 48px;
+            text-align: center;
+        }
+
+        .center-heading .section-text {
+            margin-bottom: 0;
+        }
+
+        /* MARKET INTRODUCTION */
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .intro-visual {
+            min-height: 390px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #1b3456, #0c192d);
+            padding: 40px;
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .intro-visual::before,
+        .intro-visual::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(201,164,92,0.3);
+            border-radius: 50%;
+        }
+
+        .intro-visual::before {
+            width: 350px;
+            height: 350px;
+            top: -120px;
+            right: -80px;
+        }
+
+        .intro-visual::after {
+            width: 250px;
+            height: 250px;
+            top: -70px;
+            right: -30px;
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .visual-mark {
+            width: 63px;
+            height: 63px;
+            border: 1px solid var(--gold);
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            color: var(--gold-light);
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 23px;
+        }
+
+        .visual-content h3 {
+            color: white;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .visual-content p {
+            color: #c4cfde;
+            font-size: 14px;
+            max-width: 340px;
+        }
+
+        /* MARKET REGIONS */
+
+        .regions-section {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .regions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .region-card {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .region-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .region-top {
+            min-height: 145px;
+            background: linear-gradient(145deg, #1b3456, #0c192d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .region-top::before {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border: 1px solid rgba(201,164,92,0.3);
+            border-radius: 50%;
+        }
+
+        .region-code {
+            position: relative;
+            z-index: 1;
+            color: var(--gold-light);
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .region-content {
+            padding: 27px;
+        }
+
+        .region-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .region-content p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .region-link {
+            color: #b18a49;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* EXCHANGES */
+
+        .exchange-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .exchange-card {
+            display: flex;
+            align-items: center;
+            gap: 19px;
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .exchange-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .exchange-symbol {
+            width: 55px;
+            height: 55px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(201,164,92,0.14);
+            color: #b18a49;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .exchange-info h3 {
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .exchange-info p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* MARKET INSTRUMENTS */
+
+        .instruments-section {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .instruments-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .instrument-card {
+            padding: 29px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .instrument-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: rgba(201,164,92,0.14);
+            color: #b18a49;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .instrument-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .instrument-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* MARKET FACTORS */
+
+        .factors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .factor-card {
+            padding: 29px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 13px;
+        }
+
+        .factor-number {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .factor-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .factor-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(110deg, #101d35, #1b3456);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: clamp(29px, 4vw, 41px);
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: #c5d0df;
+            max-width: 600px;
+            margin: 0 auto 28px;
+            font-size: 15px;
+        }
+
+        .primary-button {
+            display: inline-block;
+            background: var(--gold);
+            color: #101d35;
+            padding: 14px 28px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: background 0.25s, transform 0.25s;
+        }
+
+        .primary-button:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0a1425;
+            color: #d3dbe7;
+            padding: 65px 0 22px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 38px;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand p {
+            color: #9eabbc;
+            font-size: 13px;
+            max-width: 310px;
+            margin-top: 19px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #aab5c5;
+            font-size: 13px;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 21px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #8795a9;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .nav-links {
+                gap: 16px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1.4fr 1fr 1fr;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .navbar {
+                min-height: 72px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: var(--navy);
+                padding: 22px 5% 26px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 19px;
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 390px;
+            }
+
+            .hero-content {
+                padding: 70px 0;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .intro-visual {
+                min-height: 310px;
+            }
+
+            .regions-grid,
+            .instruments-grid,
+            .factors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exchange-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 18px;
+            }
+
+            .exchange-card {
+                padding: 20px;
+                gap: 14px;
+            }
+
+            .exchange-symbol {
+                width: 48px;
+                height: 48px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px 18px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <span class="logo-symbol">G</span>
+                <span class="logo-name">GROWW<span>EA</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="investments.html">Investments</a>
+                <a href="markets.html" class="active">Markets</a>
+                <a href="insights.html">Insights</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">Global Financial Markets</div>
+
+                    <h1>
+                        Explore the World's
+                        <span>Financial Markets.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Discover international stock exchanges, major
+                        financial centres, market instruments, and the
+                        economic forces shaping global finance.
+                    </p>
+
+                    <div class="breadcrumb">
+                        <a href="index.html">Home</a>
+                        <span>/</span>
+                        Markets
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INTRODUCTION -->
+
+        <section class="section">
+
+            <div class="container intro-grid">
+
+                <div>
+
+                    <div class="section-label">Market Overview</div>
+
+                    <h2 class="section-heading">
+                        Understanding the Global Financial Landscape
+                    </h2>
+
+                    <p class="section-text">
+                        Financial markets connect investors, businesses,
+                        institutions, and governments through systems
+                        that facilitate the exchange of financial assets.
+                    </p>
+
+                    <p class="section-text">
+                        These markets operate across different countries
+                        and time zones, creating a connected global
+                        financial environment. Developments in one region
+                        can influence activity in another.
+                    </p>
+
+                    <p class="section-text">
+                        From major stock exchanges to currency and
+                        commodity markets, understanding how these
+                        systems operate provides valuable insight
+                        into the international financial landscape.
+                    </p>
+
+                </div>
+
+                <div class="intro-visual">
+
+                    <div class="visual-content">
+
+                        <div class="visual-mark">G</div>
+
+                        <h3>Global Market Perspectives</h3>
+
+                        <p>
+                            Explore international financial centres
+                            and understand the connections between
+                            markets around the world.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MARKET REGIONS -->
+
+        <section class="section regions-section">
+
+            <div class="container">
+
+                <div class="center-heading">
+
+                    <div class="section-label">International Markets</div>
+
+                    <h2 class="section-heading">
+                        Major Financial Regions
+                    </h2>
+
+                    <p class="section-text">
+                        Explore some of the world's most influential
+                        financial regions and their role in global markets.
+                    </p>
+
+                </div>
+
+                <div class="regions-grid">
+
+                    <div class="region-card">
+
+                        <div class="region-top">
+                            <div class="region-code">USA</div>
+                        </div>
+
+                        <div class="region-content">
+
+                            <h3>North America</h3>
+
+                            <p>
+                                Home to major financial institutions,
+                                large equity markets, and some of the
+                                world's most recognised exchanges.
+                            </p>
+
+                            <a href="#exchanges" class="region-link">
+                                Explore Exchanges →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="region-card">
+
+                        <div class="region-top">
+                            <div class="region-code">EUR</div>
+                        </div>
+
+                        <div class="region-content">
+
+                            <h3>Europe</h3>
+
+                            <p>
+                                A major financial region featuring
+                                established exchanges, international
+                                banking centres, and diverse economies.
+                            </p>
+
+                            <a href="#exchanges" class="region-link">
+                                Explore Exchanges →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="region-card">
+
+                        <div class="region-top">
+                            <div class="region-code">APAC</div>
+                        </div>
+
+                        <div class="region-content">
+
+                            <h3>Asia-Pacific</h3>
+
+                            <p>
+                                An important financial region with
+                                major exchanges, manufacturing economies,
+                                and growing financial centres.
+                            </p>
+
+                            <a href="#exchanges" class="region-link">
+                                Explore Exchanges →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MAJOR EXCHANGES -->
+
+        <section class="section" id="exchanges">
+
+            <div class="container">
+
+                <div class="center-heading">
+
+                    <div class="section-label">Stock Exchanges</div>
+
+                    <h2 class="section-heading">
+                        Major Global Stock Exchanges
+                    </h2>
+
+                    <p class="section-text">
+                        Stock exchanges provide organised marketplaces
+                        where publicly traded securities are bought
+                        and sold.
+                    </p>
+
+                </div>
+
+                <div class="exchange-grid">
+
+                    <div class="exchange-card">
+
+                        <div class="exchange-symbol">NYSE</div>
+
+                        <div class="exchange-info">
+                            <h3>New York Stock Exchange</h3>
+                            <p>New York, United States</p>
+                        </div>
+
+                    </div>
+
+                    <div class="exchange-card">
+
+                        <div class="exchange-symbol">N</div>
+
+                        <div class="exchange-info">
+                            <h3>Nasdaq</h3>
+                            <p>New York, United States</p>
+                        </div>
+
+                    </div>
+
+                    <div class="exchange-card">
+
+                        <div class="exchange-symbol">LSE</div>
+
+                        <div class="exchange-info">
+                            <h3>London Stock Exchange</h3>
+                            <p>London, United Kingdom</p>
+                        </div>
+
+                    </div>
+
+                    <div class="exchange-card">
+
+                        <div class="exchange-symbol">JPX</div>
+
+                        <div class="exchange-info">
+                            <h3>Japan Exchange Group</h3>
+                            <p>Tokyo, Japan</p>
+                        </div>
+
+                    </div>
+
+                    <div class="exchange-card">
+
+                        <div class="exchange-symbol">SSE</div>
+
+                        <div class="exchange-info">
+                            <h3>Shanghai Stock Exchange</h3>
+                            <p>Shanghai, China</p>
+                        </div>
+
+                    </div>
+
+                    <div class="exchange-card">
+
+                        <div class="exchange-symbol">HKEX</div>
+
+                        <div class="exchange-info">
+                            <h3>Hong Kong Exchanges</h3>
+                            <p>Hong Kong</p>
+                        </div>
+
+                    </div>
+
+                    <div class="exchange-card">
+
+                        <div class="exchange-symbol">EUR</div>
+
+                        <div class="exchange-info">
+                            <h3>Euronext</h3>
+                            <p>Pan-European exchange group</p>
+                        </div>
+
+                    </div>
+
+                    <div class="exchange-card">
+
+                        <div class="exchange-symbol">TSX</div>
+
+                        <div class="exchange-info">
+                            <h3>Toronto Stock Exchange</h3>
+                            <p>Toronto, Canada</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FINANCIAL MARKETS -->
+
+        <section class="section instruments-section">
+
+            <div class="container">
+
+                <div class="center-heading">
+
+                    <div class="section-label">Market Categories</div>
+
+                    <h2 class="section-heading">
+                        Different Types of Financial Markets
+                    </h2>
+
+                    <p class="section-text">
+                        Financial markets serve different purposes
+                        and facilitate the trading of different
+                        financial instruments.
+                    </p>
+
+                </div>
+
+                <div class="instruments-grid">
+
+                    <div class="instrument-card">
+
+                        <div class="instrument-icon">▥</div>
+
+                        <h3>Stock Markets</h3>
+
+                        <p>
+                            Markets where shares of publicly listed
+                            companies are traded, allowing investors
+                            to participate in equity ownership.
+                        </p>
+
+                    </div>
+
+                    <div class="instrument-card">
+
+                        <div class="instrument-icon">⇄</div>
+
+                        <h3>Foreign Exchange</h3>
+
+                        <p>
+                            International markets where currencies
+                            are exchanged, with exchange rates
+                            influenced by economic and market factors.
+                        </p>
+
+                    </div>
+
+                    <div class="instrument-card">
+
+                        <div class="instrument-icon">◈</div>
+
+                        <h3>Commodity Markets</h3>
+
+                        <p>
+                            Markets involving physical resources
+                            and raw materials such as gold, silver,
+                            crude oil, and agricultural products.
+                        </p>
+
+                    </div>
+
+                    <div class="instrument-card">
+
+                        <div class="instrument-icon">▤</div>
+
+                        <h3>Bond Markets</h3>
+
+                        <p>
+                            Markets where governments, corporations,
+                            and other institutions issue and trade
+                            debt securities.
+                        </p>
+
+                    </div>
+
+                    <div class="instrument-card">
+
+                        <div class="instrument-icon">◇</div>
+
+                        <h3>Derivatives Markets</h3>
+
+                        <p>
+                            Markets involving financial contracts
+                            whose values are linked to underlying
+                            assets, rates, or market indicators.
+                        </p>
+
+                    </div>
+
+                    <div class="instrument-card">
+
+                        <div class="instrument-icon">⌁</div>
+
+                        <h3>Digital Asset Markets</h3>
+
+                        <p>
+                            Markets involving cryptocurrencies
+                            and other blockchain-based digital
+                            financial assets.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MARKET FACTORS -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="center-heading">
+
+                    <div class="section-label">Market Dynamics</div>
+
+                    <h2 class="section-heading">
+                        What Influences Financial Markets?
+                    </h2>
+
+                    <p class="section-text">
+                        Financial markets respond to a wide range
+                        of economic, political, and institutional
+                        developments.
+                    </p>
+
+                </div>
+
+                <div class="factors-grid">
+
+                    <div class="factor-card">
+
+                        <div class="factor-number">01 / ECONOMY</div>
+
+                        <h3>Economic Indicators</h3>
+
+                        <p>
+                            Inflation, employment figures, economic
+                            growth, and consumer activity can influence
+                            market expectations and financial decisions.
+                        </p>
+
+                    </div>
+
+                    <div class="factor-card">
+
+                        <div class="factor-number">02 / MONETARY POLICY</div>
+
+                        <h3>Interest Rates</h3>
+
+                        <p>
+                            Central bank decisions and changes in
+                            monetary policy can affect borrowing,
+                            lending, currencies, and asset valuations.
+                        </p>
+
+                    </div>
+
+                    <div class="factor-card">
+
+                        <div class="factor-number">03 / BUSINESS</div>
+
+                        <h3>Corporate Performance</h3>
+
+                        <p>
+                            Company earnings, financial statements,
+                            business strategies, and industry conditions
+                            can influence equity markets.
+                        </p>
+
+                    </div>
+
+                    <div class="factor-card">
+
+                        <div class="factor-number">04 / POLITICS</div>
+
+                        <h3>Political Developments</h3>
+
+                        <p>
+                            Government policies, elections, international
+                            relations, and regulatory changes can
+                            influence financial markets.
+                        </p>
+
+                    </div>
+
+                    <div class="factor-card">
+
+                        <div class="factor-number">05 / GLOBAL EVENTS</div>
+
+                        <h3>International Developments</h3>
+
+                        <p>
+                            Global events, trade conditions, supply
+                            chains, and geopolitical developments
+                            can affect market activity.
+                        </p>
+
+                    </div>
+
+                    <div class="factor-card">
+
+                        <div class="factor-number">06 / SENTIMENT</div>
+
+                        <h3>Investor Sentiment</h3>
+
+                        <p>
+                            Expectations, confidence, uncertainty,
+                            and market psychology can influence
+                            buying and selling activity.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CTA -->
+
+        <section class="cta-section">
+
+            <div class="container">
+
+                <h2>Stay Connected to Global Markets</h2>
+
+                <p>
+                    Explore financial developments, discover market
+                    insights, and expand your understanding of
+                    international finance.
+                </p>
+
+                <a href="insights.html" class="primary-button">
+                    Read Market Insights
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="logo">
+                        <span class="logo-symbol">G</span>
+                        <span class="logo-name">GROWW<span>EA</span></span>
+                    </a>
+
+                    <p>
+                        Growwea Investments is a financial-information
+                        and investment education brand focused on
+                        international financial markets.
+                    </p>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Company</h4>
+
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="faq.html">FAQs</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Resources</h4>
+
+                    <a href="investments.html">Investments</a>
+                    <a href="markets.html">Markets</a>
+                    <a href="insights.html">Insights</a>
+                    <a href="article.html">Articles</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Legal</h4>
+
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                    <a href="risk-disclosure.html">Risk Disclosure</a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="currentYear"></span> Growwea Investments.
+                    All rights reserved.
+                </p>
+
+                <p>Building a global financial perspective.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script>
+        // MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("show");
+
+            menuToggle.textContent =
+                navLinks.classList.contains("show") ? "✕" : "☰";
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("show");
+                menuToggle.textContent = "☰";
+            });
+        });
+
+        // DARK AND LIGHT MODE
+
+        const themeToggle = document.getElementById("themeToggle");
+
+        function applyTheme(theme) {
+            if (theme === "dark") {
+                document.body.classList.add("dark-mode");
+                themeToggle.textContent = "☀";
+            } else {
+                document.body.classList.remove("dark-mode");
+                themeToggle.textContent = "☾";
+            }
+        }
+
+        const savedTheme = localStorage.getItem("growwea_theme") || "light";
+
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener("click", function () {
+            const isDark = document.body.classList.contains("dark-mode");
+
+            const newTheme = isDark ? "light" : "dark";
+
+            localStorage.setItem("growwea_theme", newTheme);
+
+            applyTheme(newTheme);
+        });
+
+        // CURRENT YEAR
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
