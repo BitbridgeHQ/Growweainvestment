@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16a36a">
+  <title>Page Not Found | Growwea Investments</title>
+
+  <style>
+    :root {
+      --primary: #16a36a;
+      --background: #f7faf8;
+      --surface: #ffffff;
+      --text: #17221c;
+      --muted: #68766e;
+      --border: #e5ece7;
+    }
+
+    body.dark {
+      --background: #101713;
+      --surface: #18231d;
+      --text: #edf5ef;
+      --muted: #a0afa5;
+      --border: #2a3930;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.7px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .theme-btn,
+    .menu-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 5%;
+    }
+
+    .error-container {
+      max-width: 650px;
+      text-align: center;
+    }
+
+    .error-number {
+      font-size: clamp(110px, 25vw, 190px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -12px;
+      color: var(--primary);
+      opacity: 0.95;
+    }
+
+    .error-icon {
+      width: 76px;
+      height: 76px;
+      margin: 25px auto;
+      background: rgba(22, 163, 106, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 5vw, 38px);
+      margin-bottom: 15px;
+      letter-spacing: -1px;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 480px;
+      margin: 0 auto 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 23px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #108653;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 30px 5%;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 7px;
+    }
+
+    .copyright {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 800px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        padding: 22px 5%;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 65px 6%;
+      }
+
+      .error-number {
+        letter-spacing: -7px;
+      }
+
+      .description {
+        font-size: 14px;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-links {
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-container">
+
+      <a href="index.html" class="logo">Growwea Investments</a>
+
+      <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="investments.html">Investments</a>
+        <a href="markets.html">Markets</a>
+        <a href="insights.html">Insights</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <div class="error-container">
+
+      <div class="error-number">404</div>
+
+      <div class="error-icon">🔍</div>
+
+      <h1>Page Not Found</h1>
+
+      <p class="description">
+        The page you're looking for may have been moved, deleted,
+        or the address may have been entered incorrectly.
+      </p>
+
+      <div class="buttons">
+        <a href="index.html" class="btn btn-primary">Return Home</a>
+        <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+
+      <div>
+        <div class="footer-brand">Growwea Investments</div>
+        <p class="copyright">
+          © <span id="year"></span> Growwea Investments. All rights reserved.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    const menuBtn = document.getElementById("menuBtn");
+    const navigation = document.getElementById("navigation");
+
+    function applyTheme(theme) {
+      document.body.classList.toggle("dark", theme === "dark");
+      themeBtn.textContent = theme === "dark" ? "☀" : "☾";
+    }
+
+    const savedTheme = localStorage.getItem("growwea_theme") || "light";
+    applyTheme(savedTheme);
+
+    themeBtn.addEventListener("click", () => {
+      const newTheme = document.body.classList.contains("dark")
+        ? "light"
+        : "dark";
+
+      localStorage.setItem("growwea_theme", newTheme);
+      applyTheme(newTheme);
+    });
+
+    menuBtn.addEventListener("click", () => {
+      navigation.classList.toggle("active");
+      menuBtn.textContent = navigation.classList.contains("active") ? "✕" : "☰";
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
