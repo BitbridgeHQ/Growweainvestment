@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101d35">
+    <title>Understanding Global Financial Markets | Growwea Investments</title>
+
+    <style>
+        :root {
+            --navy: #101d35;
+            --gold: #c9a45c;
+            --gold-light: #e4cb98;
+            --background: #f7f8fa;
+            --surface: #ffffff;
+            --text: #202d42;
+            --muted: #718096;
+            --border: #e5e9ef;
+            --shadow: 0 15px 45px rgba(16, 29, 53, 0.07);
+        }
+
+        body.dark-mode {
+            --background: #0b1423;
+            --surface: #142139;
+            --text: #edf1f7;
+            --muted: #a5b1c2;
+            --border: #293951;
+            --shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1160px, 90%);
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .logo-symbol {
+            width: 39px;
+            height: 39px;
+            border: 2px solid var(--gold);
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            color: var(--gold-light);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .logo-name span {
+            color: var(--gold-light);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        .nav-links a {
+            color: #dce3ed;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold-light);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-toggle,
+        .menu-toggle {
+            width: 39px;
+            height: 39px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 9px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* ARTICLE HEADER */
+
+        .article-hero {
+            background: linear-gradient(110deg, #0a182e, #1b3456);
+            padding: 85px 0 75px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-hero::after {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border: 1px solid rgba(201,164,92,0.25);
+            border-radius: 50%;
+            right: -100px;
+            top: -150px;
+            box-shadow:
+                0 0 0 45px rgba(201,164,92,0.035),
+                0 0 0 90px rgba(201,164,92,0.025);
+        }
+
+        .article-hero-content {
+            max-width: 850px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .breadcrumb {
+            color: #aebbd0;
+            font-size: 13px;
+            margin-bottom: 32px;
+        }
+
+        .breadcrumb span {
+            color: var(--gold-light);
+            padding: 0 9px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: rgba(201,164,92,0.17);
+            color: var(--gold-light);
+            padding: 6px 13px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .article-hero h1 {
+            color: white;
+            font-size: clamp(35px, 5.5vw, 57px);
+            line-height: 1.17;
+            letter-spacing: -1.2px;
+            margin-bottom: 22px;
+        }
+
+        .article-hero p {
+            color: #cbd5e2;
+            font-size: 16px;
+            max-width: 690px;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            color: #b8c5d5;
+            font-size: 12px;
+            margin-top: 27px;
+        }
+
+        /* ARTICLE LAYOUT */
+
+        .article-section {
+            padding: 75px 0;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 55px;
+            align-items: start;
+        }
+
+        .article-main {
+            min-width: 0;
+        }
+
+        .article-cover {
+            min-height: 340px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #1b3456, #0c192d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .article-cover::before,
+        .article-cover::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(201,164,92,0.3);
+            border-radius: 50%;
+        }
+
+        .article-cover::before {
+            width: 350px;
+            height: 350px;
+        }
+
+        .article-cover::after {
+            width: 250px;
+            height: 250px;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--gold-light);
+        }
+
+        .cover-content strong {
+            display: block;
+            font-size: 85px;
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .cover-content span {
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        /* ARTICLE CONTENT */
+
+        .article-content h2 {
+            font-size: 28px;
+            line-height: 1.3;
+            margin: 39px 0 17px;
+        }
+
+        .article-content h3 {
+            font-size: 21px;
+            margin: 30px 0 13px;
+        }
+
+        .article-content p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 19px;
+        }
+
+        .article-content ul {
+            padding-left: 23px;
+            margin: 15px 0 24px;
+            color: var(--muted);
+        }
+
+        .article-content li {
+            padding-left: 5px;
+            margin-bottom: 11px;
+            font-size: 14px;
+        }
+
+        .article-content strong {
+            color: var(--text);
+        }
+
+        .article-quote {
+            border-left: 4px solid var(--gold);
+            background: var(--surface);
+            padding: 25px 28px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .article-quote p {
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* ARTICLE TAGS */
+
+        .article-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            padding: 25px 0;
+            margin-top: 35px;
+            border-top: 1px solid var(--border);
+        }
+
+        .article-tags span {
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* SHARE */
+
+        .share-section {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0 40px;
+        }
+
+        .share-section strong {
+            font-size: 13px;
+            margin-right: 5px;
+        }
+
+        .share-button {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 50%;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 800;
+            transition: 0.25s;
+        }
+
+        .share-button:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        /* SIDEBAR */
+
+        .article-sidebar {
+            position: sticky;
+            top: 110px;
+        }
+
+        .sidebar-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 23px;
+        }
+
+        .sidebar-card h3 {
+            font-size: 17px;
+            margin-bottom: 19px;
+        }
+
+        .sidebar-links a {
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .sidebar-links a:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-links a:hover {
+            color: #b18a49;
+        }
+
+        .sidebar-cta {
+            background: linear-gradient(145deg, #1b3456, #0c192d);
+            border-radius: 13px;
+            padding: 27px;
+        }
+
+        .sidebar-cta h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-cta p {
+            color: #c4cfde;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-cta a {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 10px 17px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* RELATED ARTICLES */
+
+        .related-section {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 75px 0;
+        }
+
+        .section-heading {
+            font-size: clamp(28px, 4vw, 39px);
+            margin-bottom: 35px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .related-card {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .related-visual {
+            min-height: 150px;
+            background: linear-gradient(145deg, #1b3456, #0c192d);
+            display: grid;
+            place-items: center;
+            color: var(--gold-light);
+            font-size: 39px;
+            font-weight: 800;
+        }
+
+        .related-body {
+            padding: 22px;
+        }
+
+        .related-body span {
+            color: #b18a49;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .related-body h3 {
+            font-size: 17px;
+            line-height: 1.4;
+            margin: 10px 0 16px;
+        }
+
+        .related-body a {
+            color: #b18a49;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0a1425;
+            color: #d3dbe7;
+            padding: 65px 0 22px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 38px;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand p {
+            color: #9eabbc;
+            font-size: 13px;
+            max-width: 310px;
+            margin-top: 19px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #aab5c5;
+            font-size: 13px;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 21px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #8795a9;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .nav-links {
+                gap: 16px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .article-layout {
+                grid-template-columns: minmax(0, 1fr) 260px;
+                gap: 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1.4fr 1fr 1fr;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .navbar {
+                min-height: 72px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: var(--navy);
+                padding: 22px 5% 26px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 19px;
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .article-hero {
+                padding: 65px 0;
+            }
+
+            .article-section {
+                padding: 55px 0;
+            }
+
+            .article-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .article-sidebar {
+                position: static;
+            }
+
+            .article-cover {
+                min-height: 260px;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 18px;
+            }
+
+            .article-meta {
+                gap: 12px;
+            }
+
+            .article-content h2 {
+                font-size: 24px;
+            }
+
+            .article-content h3 {
+                font-size: 19px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px 18px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <span class="logo-symbol">G</span>
+                <span class="logo-name">GROWW<span>EA</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="investments.html">Investments</a>
+                <a href="markets.html">Markets</a>
+                <a href="insights.html" class="active">Insights</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ARTICLE HERO -->
+
+        <section class="article-hero">
+
+            <div class="container">
+
+                <div class="article-hero-content">
+
+                    <div class="breadcrumb">
+                        <a href="index.html">Home</a>
+                        <span>/</span>
+                        <a href="insights.html">Insights</a>
+                        <span>/</span>
+                        Article
+                    </div>
+
+                    <span class="category-tag">Financial Education</span>
+
+                    <h1>
+                        Understanding How Global Financial Markets Work
+                    </h1>
+
+                    <p>
+                        Explore the structure of international financial
+                        markets, the participants involved, and the
+                        systems that connect economies around the world.
+                    </p>
+
+                    <div class="article-meta">
+                        <span>Growwea Investments</span>
+                        <span>Financial Markets</span>
+                        <span>Financial Education</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ARTICLE BODY -->
+
+        <section class="article-section">
+
+            <div class="container article-layout">
+
+                <article class="article-main">
+
+                    <div class="article-cover">
+
+                        <div class="cover-content">
+                            <strong>G</strong>
+                            <span>GLOBAL FINANCIAL MARKETS</span>
+                        </div>
+
+                    </div>
+
+                    <div class="article-content">
+
+                        <p>
+                            Financial markets are among the most important
+                            components of the modern global economy.
+                            They provide systems through which individuals,
+                            businesses, financial institutions, and
+                            governments exchange financial assets and
+                            access capital.
+                        </p>
+
+                        <p>
+                            These markets operate across countries,
+                            currencies, industries, and time zones.
+                            Their interconnected nature means that
+                            economic developments in one part of the
+                            world can influence financial activity
+                            elsewhere.
+                        </p>
+
+                        <h2>What Are Financial Markets?</h2>
+
+                        <p>
+                            Financial markets are organised systems
+                            or platforms where financial instruments
+                            are issued, bought, and sold. These
+                            instruments include company shares,
+                            government and corporate bonds, currencies,
+                            commodities, and derivatives.
+                        </p>
+
+                        <p>
+                            Financial markets help connect people and
+                            organisations that have capital with those
+                            seeking funding. They also allow investors
+                            to buy and sell financial assets according
+                            to their objectives and expectations.
+                        </p>
+
+                        <div class="article-quote">
+                            <p>
+                                Financial markets connect capital,
+                                businesses, institutions, and investors
+                                within the global economy.
+                            </p>
+                        </div>
+
+                        <h2>How Do Financial Markets Work?</h2>
+
+                        <p>
+                            Financial markets function through the
+                            interaction of buyers and sellers. Buyers
+                            express demand for financial assets, while
+                            sellers make those assets available.
+                            The interaction between supply and demand
+                            helps determine market prices.
+                        </p>
+
+                        <p>
+                            Transactions may take place through
+                            regulated exchanges, electronic trading
+                            platforms, financial institutions,
+                            and other established market systems.
+                        </p>
+
+                        <h3>1. Buyers and Sellers</h3>
+
+                        <p>
+                            Buyers and sellers participate in markets
+                            for different reasons. Some investors
+                            purchase assets because they expect their
+                            value to increase, while others may seek
+                            income, diversification, or exposure to
+                            particular industries.
+                        </p>
+
+                        <h3>2. Market Pricing</h3>
+
+                        <p>
+                            Prices are influenced by the interaction
+                            of supply and demand. Company performance,
+                            economic conditions, interest rates,
+                            investor expectations, and global events
+                            can all influence how financial assets
+                            are valued.
+                        </p>
+
+                        <h3>3. Financial Institutions</h3>
+
+                        <p>
+                            Banks, brokers, investment firms,
+                            asset managers, and other institutions
+                            provide services that support financial
+                            transactions and market participation.
+                        </p>
+
+                        <h2>Major Types of Financial Markets</h2>
+
+                        <p>
+                            Financial markets are divided into
+                            different categories based on the
+                            instruments being traded and the
+                            purposes they serve.
+                        </p>
+
+                        <h3>Stock Markets</h3>
+
+                        <p>
+                            Stock markets facilitate the buying
+                            and selling of shares in publicly
+                            listed companies. Investors who purchase
+                            shares acquire an ownership interest
+                            in the relevant company.
+                        </p>
+
+                        <h3>Foreign Exchange Markets</h3>
+
+                        <p>
+                            The foreign exchange market, commonly
+                            known as Forex, involves the exchange
+                            of currencies. It supports international
+                            trade, investment, tourism, and financial
+                            transactions.
+                        </p>
+
+                        <h3>Bond Markets</h3>
+
+                        <p>
+                            Bond markets allow governments and
+                            corporations to raise capital by
+                            issuing debt securities. Investors
+                            who purchase bonds generally lend
+                            money to the issuer under agreed terms.
+                        </p>
+
+                        <h3>Commodity Markets</h3>
+
+                        <p>
+                            Commodity markets involve the trading
+                            of resources such as gold, silver,
+                            crude oil, natural gas, and agricultural
+                            products.
+                        </p>
+
+                        <h3>Derivatives Markets</h3>
+
+                        <p>
+                            Derivatives are financial contracts
+                            whose values are linked to underlying
+                            assets, market indices, interest rates,
+                            or other financial variables.
+                        </p>
+
+                        <h2>Who Participates in Global Financial Markets?</h2>
+
+                        <p>
+                            Financial markets bring together
+                            different participants, each with
+                            distinct objectives and responsibilities.
+                        </p>
+
+                        <ul>
+                            <li>
+                                <strong>Individual investors:</strong>
+                                People who invest personal capital
+                                in financial assets.
+                            </li>
+
+                            <li>
+                                <strong>Institutional investors:</strong>
+                                Organisations that manage significant
+                                pools of capital.
+                            </li>
+
+                            <li>
+                                <strong>Companies:</strong>
+                                Businesses that raise capital,
+                                manage financial risks, and
+                                participate in investment activities.
+                            </li>
+
+                            <li>
+                                <strong>Governments:</strong>
+                                Public authorities that issue debt
+                                and influence economic policy.
+                            </li>
+
+                            <li>
+                                <strong>Central banks:</strong>
+                                Institutions responsible for
+                                monetary policy and aspects of
+                                financial stability.
+                            </li>
+
+                            <li>
+                                <strong>Financial intermediaries:</strong>
+                                Brokers, banks, and other institutions
+                                that facilitate transactions.
+                            </li>
+                        </ul>
+
+                        <h2>What Influences Global Financial Markets?</h2>
+
+                        <p>
+                            Financial markets respond to developments
+                            in the wider economy and the expectations
+                            of market participants.
+                        </p>
+
+                        <h3>Economic Conditions</h3>
+
+                        <p>
+                            Economic growth, inflation, employment
+                            figures, and consumer spending can
+                            influence market expectations and
+                            financial valuations.
+                        </p>
+
+                        <h3>Interest Rates and Monetary Policy</h3>
+
+                        <p>
+                            Central bank decisions can influence
+                            borrowing costs, currency values,
+                            investment activity, and the prices
+                            of financial assets.
+                        </p>
+
+                        <h3>Corporate Performance</h3>
+
+                        <p>
+                            Company earnings, financial statements,
+                            business strategies, and industry
+                            developments can affect investor
+                            expectations and share prices.
+                        </p>
+
+                        <h3>International Events</h3>
+
+                        <p>
+                            Trade developments, geopolitical
+                            conditions, government policies,
+                            and international economic events
+                            can influence markets across borders.
+                        </p>
+
+                        <h2>Why Understanding Financial Markets Matters</h2>
+
+                        <p>
+                            Understanding financial markets provides
+                            a foundation for making sense of how
+                            capital moves around the world.
+                            It helps individuals understand financial
+                            news, economic developments, investment
+                            products, and the relationship between
+                            different economies.
+                        </p>
+
+                        <p>
+                            Financial literacy also helps people
+                            develop a clearer understanding of
+                            investment principles, financial risks,
+                            and the importance of informed decision-making.
+                        </p>
+
+                        <p>
+                            As global financial systems continue
+                            to evolve, knowledge of their structure
+                            and operations remains an important
+                            part of understanding the modern economy.
+                        </p>
+
+                        <h2>Final Thoughts</h2>
+
+                        <p>
+                            Global financial markets are complex
+                            systems that connect economies,
+                            institutions, businesses, and investors.
+                            Understanding their structure and
+                            the factors that influence them
+                            provides valuable insight into
+                            the international financial landscape.
+                        </p>
+
+                        <p>
+                            At Growwea Investments, we believe
+                            financial knowledge is an important
+                            foundation for understanding the
+                            opportunities and developments
+                            shaping global finance.
+                        </p>
+
+                    </div>
+
+                    <!-- ARTICLE TAGS -->
+
+                    <div class="article-tags">
+                        <span>Financial Markets</span>
+                        <span>Global Economy</span>
+                        <span>Investing</span>
+                        <span>Financial Education</span>
+                    </div>
+
+                    <!-- SHARE -->
+
+                    <div class="share-section">
+
+                        <strong>Share this article:</strong>
+
+                        <button class="share-button" id="shareFacebook" aria-label="Share on Facebook">f</button>
+
+                        <button class="share-button" id="shareX" aria-label="Share on X">𝕏</button>
+
+                        <button class="share-button" id="shareLinkedIn" aria-label="Share on LinkedIn">in</button>
+
+                        <button class="share-button" id="shareWhatsApp" aria-label="Share on WhatsApp">W</button>
+
+                        <button class="share-button" id="copyLink" aria-label="Copy article link">↗</button>
+
+                    </div>
+
+                </article>
+
+                <!-- SIDEBAR -->
+
+                <aside class="article-sidebar">
+
+                    <div class="sidebar-card">
+
+                        <h3>Explore Insights</h3>
+
+                        <div class="sidebar-links">
+                            <a href="insights.html">All Insights</a>
+                            <a href="markets.html">Financial Markets</a>
+                            <a href="investments.html">Investment Education</a>
+                            <a href="insights.html#articles">Latest Articles</a>
+                        </div>
+
+                    </div>
+
+                    <div class="sidebar-card">
+
+                        <h3>Company Pages</h3>
+
+                        <div class="sidebar-links">
+                            <a href="about.html">About Growwea</a>
+                            <a href="investments.html">Our Investments</a>
+                            <a href="markets.html">Global Markets</a>
+                            <a href="contact.html">Contact Us</a>
+                        </div>
+
+                    </div>
+
+                    <div class="sidebar-cta">
+
+                        <h3>Explore Global Markets</h3>
+
+                        <p>
+                            Discover major financial regions,
+                            stock exchanges, and different
+                            types of financial markets.
+                        </p>
+
+                        <a href="markets.html">Explore Markets →</a>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- RELATED ARTICLES -->
+
+        <section class="related-section">
+
+            <div class="container">
+
+                <div class="section-label">Continue Learning</div>
+
+                <h2 class="section-heading">Related Insights</h2>
+
+                <div class="related-grid">
+
+                    <div class="related-card">
+
+                        <div class="related-visual">01</div>
+
+                        <div class="related-body">
+
+                            <span>Investing</span>
+
+                            <h3>
+                                Understanding Risk and Return in Investing
+                            </h3>
+
+                            <a href="insights.html">Explore Insights →</a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="related-card">
+
+                        <div class="related-visual">02</div>
+
+                        <div class="related-body">
+
+                            <span>Economy</span>
+
+                            <h3>
+                                Inflation and Its Impact on the Global Economy
+                            </h3>
+
+                            <a href="insights.html">Explore Insights →</a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="related-card">
+
+                        <div class="related-visual">03</div>
+
+                        <div class="related-body">
+
+                            <span>Markets</span>
+
+                            <h3>
+                                The Role of Central Banks in Financial Markets
+                            </h3>
+
+                            <a href="insights.html">Explore Insights →</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="logo">
+                        <span class="logo-symbol">G</span>
+                        <span class="logo-name">GROWW<span>EA</span></span>
+                    </a>
+
+                    <p>
+                        Growwea Investments is a financial-information
+                        and investment education brand focused on
+                        international financial markets.
+                    </p>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Company</h4>
+
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="faq.html">FAQs</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Resources</h4>
+
+                    <a href="investments.html">Investments</a>
+                    <a href="markets.html">Markets</a>
+                    <a href="insights.html">Insights</a>
+                    <a href="article.html">Articles</a>
+
+                </div>
+
+                <div class="footer-column">
+
+                    <h4>Legal</h4>
+
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                    <a href="risk-disclosure.html">Risk Disclosure</a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="currentYear"></span> Growwea Investments.
+                    All rights reserved.
+                </p>
+
+                <p>Building a global financial perspective.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script>
+        // MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("show");
+
+            menuToggle.textContent =
+                navLinks.classList.contains("show") ? "✕" : "☰";
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("show");
+                menuToggle.textContent = "☰";
+            });
+        });
+
+        // DARK AND LIGHT MODE
+
+        const themeToggle = document.getElementById("themeToggle");
+
+        function applyTheme(theme) {
+            if (theme === "dark") {
+                document.body.classList.add("dark-mode");
+                themeToggle.textContent = "☀";
+            } else {
+                document.body.classList.remove("dark-mode");
+                themeToggle.textContent = "☾";
+            }
+        }
+
+        const savedTheme = localStorage.getItem("growwea_theme") || "light";
+
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener("click", function () {
+            const isDark = document.body.classList.contains("dark-mode");
+
+            const newTheme = isDark ? "light" : "dark";
+
+            localStorage.setItem("growwea_theme", newTheme);
+
+            applyTheme(newTheme);
+        });
+
+        // ARTICLE SHARING
+
+        const articleTitle =
+            "Understanding How Global Financial Markets Work";
+
+        const articleURL = window.location.href;
+
+        document.getElementById("shareFacebook").addEventListener("click", function () {
+            window.open(
+                "https://www.facebook.com/sharer/sharer.php?u=" +
+                encodeURIComponent(articleURL),
+                "_blank"
+            );
+        });
+
+        document.getElementById("shareX").addEventListener("click", function () {
+            window.open(
+                "https://twitter.com/intent/tweet?url=" +
+                encodeURIComponent(articleURL) +
+                "&text=" +
+                encodeURIComponent(articleTitle),
+                "_blank"
+            );
+        });
+
+        document.getElementById("shareLinkedIn").addEventListener("click", function () {
+            window.open(
+                "https://www.linkedin.com/sharing/share-offsite/?url=" +
+                encodeURIComponent(articleURL),
+                "_blank"
+            );
+        });
+
+        document.getElementById("shareWhatsApp").addEventListener("click", function () {
+            window.open(
+                "https://api.whatsapp.com/send?text=" +
+                encodeURIComponent(articleTitle + " " + articleURL),
+                "_blank"
+            );
+        });
+
+        document.getElementById("copyLink").addEventListener("click", async function () {
+
+            try {
+                await navigator.clipboard.writeText(articleURL);
+
+                this.textContent = "✓";
+
+                setTimeout(() => {
+                    this.textContent = "↗";
+                }, 1800);
+
+            } catch (error) {
+                window.prompt("Copy article link:", articleURL);
+            }
+
+        });
+
+        // CURRENT YEAR
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
