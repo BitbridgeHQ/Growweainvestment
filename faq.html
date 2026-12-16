@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find answers to frequently asked questions about Growwea Investments.">
+  <title>FAQs | Growwea Investments</title>
+
+  <style>
+    :root {
+      --primary: #16a36a;
+      --primary-dark: #0c8051;
+      --background: #f7faf8;
+      --surface: #ffffff;
+      --text: #17251e;
+      --muted: #718078;
+      --border: #e4ebe6;
+      --header: rgba(255,255,255,.94);
+      --shadow: 0 12px 35px rgba(20, 50, 35, .07);
+    }
+
+    body.dark {
+      --background: #101713;
+      --surface: #18221c;
+      --text: #edf5ef;
+      --muted: #a2b1a7;
+      --border: #2b3930;
+      --header: rgba(16,23,19,.95);
+      --shadow: 0 12px 35px rgba(0,0,0,.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background .25s, color .25s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      height: 76px;
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-button,
+    .menu-button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    .menu-button {
+      display: none;
+    }
+
+    .hero {
+      padding: 85px 0 75px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(22,163,106,.12), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(22,163,106,.09), transparent 30%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary);
+      background: rgba(22,163,106,.1);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 55px);
+      line-height: 1.15;
+      letter-spacing: -2px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: auto;
+      font-size: 16px;
+    }
+
+    .faq-section {
+      padding: 75px 0 95px;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .faq-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      position: sticky;
+      top: 100px;
+    }
+
+    .faq-sidebar h3 {
+      font-size: 16px;
+      margin-bottom: 17px;
+    }
+
+    .category-link {
+      display: block;
+      padding: 11px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      transition: .2s;
+    }
+
+    .category-link:hover,
+    .category-link.active {
+      color: var(--primary);
+      background: rgba(22,163,106,.1);
+    }
+
+    .faq-content {
+      min-width: 0;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 35px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 16px 18px 16px 48px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      font-size: 14px;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22,163,106,.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .faq-category {
+      margin-bottom: 38px;
+      scroll-margin-top: 105px;
+    }
+
+    .category-heading {
+      font-size: 21px;
+      margin-bottom: 17px;
+      letter-spacing: -.5px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border .2s;
+    }
+
+    .faq-item.open {
+      border-color: rgba(22,163,106,.55);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      padding: 19px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .faq-question span:last-child {
+      color: var(--primary);
+      font-size: 21px;
+      font-weight: 400;
+      flex-shrink: 0;
+      transition: transform .2s;
+    }
+
+    .faq-item.open .faq-question span:last-child {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-answer a {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .no-results {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .contact-banner {
+      margin-top: 45px;
+      padding: 35px;
+      border-radius: 18px;
+      background: rgba(22,163,106,.09);
+      text-align: center;
+    }
+
+    .contact-banner h2 {
+      font-size: 24px;
+      margin-bottom: 9px;
+    }
+
+    .contact-banner p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-button {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background .2s;
+    }
+
+    .contact-button:hover {
+      background: var(--primary-dark);
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 280px;
+      margin-top: 15px;
+    }
+
+    .footer-column h3 {
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .footer-column a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .faq-layout {
+        grid-template-columns: 220px 1fr;
+        gap: 25px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      header {
+        height: 68px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 20px 5%;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 65px 0 55px;
+      }
+
+      .faq-section {
+        padding: 45px 0 65px;
+      }
+
+      .faq-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-sidebar {
+        position: static;
+      }
+
+      .faq-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .category-link {
+        margin: 0;
+      }
+
+      .faq-question {
+        padding: 17px;
+      }
+
+      .faq-answer {
+        padding: 0 17px 18px;
+      }
+
+      .contact-banner {
+        padding: 27px 20px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-brand {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">Growwea<span> Investments</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="investments.html">Investments</a>
+        <a href="markets.html">Markets</a>
+        <a href="insights.html">Insights</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-button" id="themeToggle" aria-label="Toggle theme">☾</button>
+        <button class="menu-button" id="menuToggle" aria-label="Open navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Help centre</span>
+        <h1>Frequently asked questions.</h1>
+        <p>
+          Find answers to common questions about Growwea Investments,
+          our platform, and investment-related topics.
+        </p>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="container">
+        <div class="faq-layout">
+
+          <aside class="faq-sidebar">
+            <h3>Browse categories</h3>
+            <nav>
+              <a href="#general" class="category-link active">General</a>
+              <a href="#account" class="category-link">Account</a>
+              <a href="#investments" class="category-link">Investments</a>
+              <a href="#payments" class="category-link">Payments</a>
+              <a href="#security" class="category-link">Security</a>
+            </nav>
+          </aside>
+
+          <div class="faq-content">
+
+            <div class="search-box">
+              <span class="search-icon">⌕</span>
+              <input
+                type="search"
+                id="faqSearch"
+                placeholder="Search for a question..."
+                aria-label="Search frequently asked questions"
+              >
+            </div>
+
+            <div id="faqGroups">
+
+              <section class="faq-category" id="general">
+                <h2 class="category-heading">General questions</h2>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>What is Growwea Investments?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    Growwea Investments is a financial platform designed to
+                    provide users with information and access to investment-related
+                    opportunities and financial market resources.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>What services does Growwea provide?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    The platform provides information about investment opportunities,
+                    financial markets, and educational resources to help users
+                    understand different areas of investing.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>How can I contact Growwea?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    You can reach the team through the
+                    <a href="contact.html">Contact Us page</a>.
+                  </div>
+                </div>
+              </section>
+
+              <section class="faq-category" id="account">
+                <h2 class="category-heading">Account questions</h2>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>How do I create an account?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    Account registration details will be provided through the
+                    platform when the relevant account features are available.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>What should I do if I have trouble accessing my account?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    If you experience account access problems, contact the team
+                    through the <a href="contact.html">contact page</a> and
+                    describe the issue you are experiencing.
+                  </div>
+                </div>
+              </section>
+
+              <section class="faq-category" id="investments">
+                <h2 class="category-heading">Investment questions</h2>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>What types of investments can I learn about?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    You can explore information about financial markets and
+                    different investment categories through the platform's
+                    investment and market sections.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>How do I learn more about an investment opportunity?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    Visit the <a href="investments.html">Investments page</a>
+                    to explore available information and related resources.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>Where can I find financial market updates?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    Visit the <a href="markets.html">Markets page</a> and
+                    <a href="insights.html">Insights section</a> for market-related
+                    information and educational content.
+                  </div>
+                </div>
+              </section>
+
+              <section class="faq-category" id="payments">
+                <h2 class="category-heading">Payments and transactions</h2>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>Which payment methods are supported?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    Available payment methods depend on the services and
+                    transaction features made available on the platform.
+                    Check the relevant platform section for current details.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>Where can I get help with a transaction?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    For transaction-related enquiries, contact the team through
+                    the <a href="contact.html">Contact Us page</a> and include
+                    relevant transaction information.
+                  </div>
+                </div>
+              </section>
+
+              <section class="faq-category" id="security">
+                <h2 class="category-heading">Security and privacy</h2>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>How is my personal information handled?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    Information about how personal data is handled is available
+                    in the <a href="privacy.html">Privacy Policy</a>.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button class="faq-question">
+                    <span>How can I learn about the platform's terms?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-answer">
+                    You can read the platform's
+                    <a href="terms.html">Terms of Service</a> for information
+                    about its terms and conditions.
+                  </div>
+                </div>
+              </section>
+
+            </div>
+
+            <div class="no-results" id="noResults">
+              <h3>No matching questions found</h3>
+              <p>Try another search term or browse the categories.</p>
+            </div>
+
+            <div class="contact-banner">
+              <h2>Still have questions?</h2>
+              <p>Our contact page is available for enquiries and assistance.</p>
+              <a href="contact.html" class="contact-button">Contact us →</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Growwea<span> Investments</span></a>
+          <p>
+            Building a thoughtful approach to investment opportunities
+            and financial market participation.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Company</h3>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+          <a href="insights.html">Insights</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <a href="investments.html">Investments</a>
+          <a href="markets.html">Markets</a>
+          <a href="article.html">Articles</a>
+          <a href="faq.html">FAQs</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="risk-disclosure.html">Risk Disclosure</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Growwea Investments. All rights reserved.</p>
+        <p>Growwea Investments</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applyTheme(theme) {
+      document.body.classList.toggle("dark", theme === "dark");
+      themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+    }
+
+    const savedTheme = localStorage.getItem("growwea_theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+      localStorage.setItem("growwea_theme", newTheme);
+      applyTheme(newTheme);
+    });
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+      menuToggle.textContent = navLinks.classList.contains("show") ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const isOpen = item.classList.contains("open");
+
+        item.classList.toggle("open", !isOpen);
+        button.setAttribute("aria-expanded", String(!isOpen));
+      });
+
+      button.setAttribute("aria-expanded", "false");
+    });
+
+    // FAQ search
+    const faqSearch = document.getElementById("faqSearch");
+    const faqItems = document.querySelectorAll(".faq-item");
+    const faqCategories = document.querySelectorAll(".faq-category");
+    const noResults = document.getElementById("noResults");
+
+    faqSearch.addEventListener("input", () => {
+      const query = faqSearch.value.toLowerCase().trim();
+      let totalVisible = 0;
+
+      faqItems.forEach(item => {
+        const matches = item.textContent.toLowerCase().includes(query);
+
+        item.style.display = matches ? "" : "none";
+
+        if (matches) {
+          totalVisible++;
+          if (query) {
+            item.classList.add("open");
+          } else {
+            item.classList.remove("open");
+          }
+        } else {
+          item.classList.remove("open");
+        }
+      });
+
+      faqCategories.forEach(category => {
+        const visibleItems = category.querySelectorAll(
+          '.faq-item:not([style*="display: none"])'
+        );
+
+        category.style.display = visibleItems.length ? "" : "none";
+      });
+
+      noResults.style.display = totalVisible === 0 ? "block" : "none";
+    });
+
+    // Category navigation
+    document.querySelectorAll(".category-link").forEach(link => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".category-link").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+      });
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
