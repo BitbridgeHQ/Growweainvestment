@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read the Growwea Investments Privacy Policy and learn how personal information is handled.">
+  <title>Privacy Policy | Growwea Investments</title>
+
+  <style>
+    :root {
+      --primary: #16a36a;
+      --primary-dark: #0c8051;
+      --background: #f7faf8;
+      --surface: #ffffff;
+      --text: #17251e;
+      --muted: #718078;
+      --border: #e4ebe6;
+      --header: rgba(255,255,255,.94);
+      --shadow: 0 12px 35px rgba(20,50,35,.07);
+    }
+
+    body.dark {
+      --background: #101713;
+      --surface: #18221c;
+      --text: #edf5ef;
+      --muted: #a2b1a7;
+      --border: #2b3930;
+      --header: rgba(16,23,19,.95);
+      --shadow: 0 12px 35px rgba(0,0,0,.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      height: 76px;
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-button,
+    .menu-button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    .menu-button {
+      display: none;
+    }
+
+    .hero {
+      padding: 80px 0 65px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(22,163,106,.12), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(22,163,106,.09), transparent 30%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary);
+      background: rgba(22,163,106,.1);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -2px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: auto;
+      font-size: 15px;
+    }
+
+    .policy-section {
+      padding: 65px 0 90px;
+    }
+
+    .policy-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .policy-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 23px;
+      position: sticky;
+      top: 100px;
+    }
+
+    .policy-sidebar h3 {
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    .policy-sidebar a {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 11px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+
+    .policy-sidebar a:hover {
+      color: var(--primary);
+      background: rgba(22,163,106,.09);
+    }
+
+    .policy-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .last-updated {
+      display: inline-block;
+      background: rgba(22,163,106,.1);
+      color: var(--primary);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .policy-content > p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .policy-content h2 {
+      font-size: 20px;
+      letter-spacing: -.4px;
+      margin: 35px 0 12px;
+      scroll-margin-top: 100px;
+    }
+
+    .policy-content h2:first-of-type {
+      margin-top: 30px;
+    }
+
+    .policy-content h3 {
+      font-size: 15px;
+      margin: 20px 0 8px;
+    }
+
+    .policy-content p,
+    .policy-content li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .policy-content ul {
+      padding-left: 22px;
+      margin: 12px 0 20px;
+    }
+
+    .policy-content li {
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    .policy-content a {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .contact-box {
+      margin-top: 35px;
+      padding: 25px;
+      border-radius: 13px;
+      background: rgba(22,163,106,.08);
+    }
+
+    .contact-box h3 {
+      margin-top: 0;
+      font-size: 17px;
+    }
+
+    .contact-box p {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 280px;
+      margin-top: 15px;
+    }
+
+    .footer-column h3 {
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .footer-column a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .policy-layout {
+        grid-template-columns: 210px 1fr;
+        gap: 25px;
+      }
+
+      .policy-content {
+        padding: 30px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      header {
+        height: 68px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 20px 5%;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 60px 0 50px;
+      }
+
+      .policy-section {
+        padding: 40px 0 65px;
+      }
+
+      .policy-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .policy-sidebar {
+        position: static;
+      }
+
+      .policy-sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .policy-sidebar a {
+        margin: 0;
+      }
+
+      .policy-content {
+        padding: 25px 20px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-brand {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">Growwea<span> Investments</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="investments.html">Investments</a>
+        <a href="markets.html">Markets</a>
+        <a href="insights.html">Insights</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-button" id="themeToggle" aria-label="Toggle theme">☾</button>
+        <button class="menu-button" id="menuToggle" aria-label="Open navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Your privacy matters</span>
+        <h1>Privacy Policy</h1>
+        <p>
+          This policy explains how Growwea Investments may collect,
+          use, store, and protect information when you interact with our website.
+        </p>
+      </div>
+    </section>
+
+    <section class="policy-section">
+      <div class="container">
+        <div class="policy-layout">
+
+          <aside class="policy-sidebar">
+            <h3>On this page</h3>
+            <nav>
+              <a href="#introduction">Introduction</a>
+              <a href="#information">Information we collect</a>
+              <a href="#use">How information is used</a>
+              <a href="#cookies">Cookies</a>
+              <a href="#sharing">Information sharing</a>
+              <a href="#security">Data security</a>
+              <a href="#retention">Data retention</a>
+              <a href="#rights">Your rights</a>
+              <a href="#changes">Policy changes</a>
+              <a href="#contact">Contact</a>
+            </nav>
+          </aside>
+
+          <article class="policy-content">
+
+            <span class="last-updated">Last updated: December 2026</span>
+
+            <p>
+              Growwea Investments ("Growwea", "we", "our", or "us")
+              respects your privacy. This Privacy Policy describes the
+              general practices relating to information collected through
+              our website and related services.
+            </p>
+
+            <h2 id="introduction">1. Introduction</h2>
+            <p>
+              This Privacy Policy applies to visitors and users who access
+              the Growwea Investments website. By using our website, you
+              acknowledge that information may be handled as described
+              in this policy.
+            </p>
+
+            <h2 id="information">2. Information We Collect</h2>
+            <p>
+              Depending on how you interact with our website and services,
+              we may collect different categories of information.
+            </p>
+
+            <h3>Information you provide</h3>
+            <ul>
+              <li>Your name and contact details when you submit an enquiry.</li>
+              <li>Your email address and other information included in messages you send us.</li>
+              <li>Information you voluntarily provide when communicating with our team.</li>
+            </ul>
+
+            <h3>Technical information</h3>
+            <ul>
+              <li>Browser type and version.</li>
+              <li>Device and operating system information.</li>
+              <li>IP address and general connection information.</li>
+              <li>Pages visited and interactions with website features.</li>
+            </ul>
+
+            <h2 id="use">3. How We Use Information</h2>
+            <p>
+              Information collected through the website may be used for
+              purposes such as:
+            </p>
+            <ul>
+              <li>Responding to enquiries and support requests.</li>
+              <li>Operating and maintaining the website.</li>
+              <li>Improving website functionality and user experience.</li>
+              <li>Understanding how visitors use our website.</li>
+              <li>Communicating important service-related information.</li>
+              <li>Protecting the website against misuse and unauthorized activity.</li>
+            </ul>
+
+            <h2 id="cookies">4. Cookies and Similar Technologies</h2>
+            <p>
+              Our website may use cookies or similar browser storage
+              technologies to support website functionality, remember
+              preferences, and understand how visitors interact with
+              the platform.
+            </p>
+            <p>
+              You can manage or disable cookies through your browser
+              settings. Some website features may not work as expected
+              if certain storage technologies are disabled.
+            </p>
+
+            <h2 id="sharing">5. Information Sharing</h2>
+            <p>
+              We do not treat personal information as a public resource.
+              Information may be shared where reasonably necessary to
+              operate the website or provide requested services.
+            </p>
+            <p>Examples may include:</p>
+            <ul>
+              <li>Technology and hosting providers supporting website operations.</li>
+              <li>Service providers helping maintain website functionality.</li>
+              <li>Authorities or other parties where disclosure is required by applicable law.</li>
+            </ul>
+
+            <h2 id="security">6. Data Security</h2>
+            <p>
+              We take reasonable technical and organizational measures
+              intended to protect information against unauthorized access,
+              loss, alteration, or misuse.
+            </p>
+            <p>
+              No method of transmitting or storing information electronically
+              can be guaranteed to be completely secure.
+            </p>
+
+            <h2 id="retention">7. Data Retention</h2>
+            <p>
+              Information may be retained for as long as reasonably
+              necessary to fulfil the purposes described in this policy,
+              respond to enquiries, maintain records, and meet applicable
+              legal requirements.
+            </p>
+
+            <h2 id="rights">8. Your Privacy Rights</h2>
+            <p>
+              Depending on applicable privacy laws, you may have rights
+              relating to your personal information, including:
+            </p>
+            <ul>
+              <li>Requesting access to personal information held about you.</li>
+              <li>Requesting correction of inaccurate information.</li>
+              <li>Requesting deletion of information where applicable.</li>
+              <li>Objecting to or requesting restriction of certain processing.</li>
+              <li>Withdrawing consent where processing is based on consent.</li>
+            </ul>
+            <p>
+              Requests relating to personal information can be submitted
+              through our contact page.
+            </p>
+
+            <h2 id="changes">9. Changes to This Privacy Policy</h2>
+            <p>
+              We may update this Privacy Policy as our website, services,
+              or applicable requirements change. Any revised version will
+              be published on this page with an updated revision date.
+            </p>
+
+            <h2 id="contact">10. Contact Us</h2>
+            <p>
+              If you have questions about this Privacy Policy or how
+              information is handled, you can contact us through the
+              details below.
+            </p>
+
+            <div class="contact-box">
+              <h3>Growwea Investments</h3>
+              <p>Email: <a href="mailto:info@growwea.com">info@growwea.com</a></p>
+              <p>Website: <a href="contact.html">Contact Us</a></p>
+            </div>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Growwea<span> Investments</span></a>
+          <p>
+            Building a thoughtful approach to investment opportunities
+            and financial market participation.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Company</h3>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+          <a href="insights.html">Insights</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <a href="investments.html">Investments</a>
+          <a href="markets.html">Markets</a>
+          <a href="article.html">Articles</a>
+          <a href="faq.html">FAQs</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="risk-disclosure.html">Risk Disclosure</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Growwea Investments. All rights reserved.</p>
+        <p>Growwea Investments</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applyTheme(theme) {
+      document.body.classList.toggle("dark", theme === "dark");
+      themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+    }
+
+    const savedTheme = localStorage.getItem("growwea_theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+      localStorage.setItem("growwea_theme", newTheme);
+      applyTheme(newTheme);
+    });
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+      menuToggle.textContent = navLinks.classList.contains("show") ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
