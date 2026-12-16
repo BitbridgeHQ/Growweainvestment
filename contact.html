@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Growwea Investments for general enquiries and assistance.">
+  <title>Contact Us | Growwea Investments</title>
+
+  <style>
+    :root {
+      --primary: #16a36a;
+      --primary-dark: #0c8051;
+      --background: #f7faf8;
+      --surface: #ffffff;
+      --text: #17251e;
+      --muted: #718078;
+      --border: #e4ebe6;
+      --header: rgba(255,255,255,.94);
+      --shadow: 0 12px 35px rgba(20, 50, 35, .07);
+    }
+
+    body.dark {
+      --background: #101713;
+      --surface: #18221c;
+      --text: #edf5ef;
+      --muted: #a2b1a7;
+      --border: #2b3930;
+      --header: rgba(16,23,19,.95);
+      --shadow: 0 12px 35px rgba(0,0,0,.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background .25s, color .25s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      height: 76px;
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-button,
+    .menu-button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    .menu-button {
+      display: none;
+    }
+
+    .page-hero {
+      padding: 85px 0 75px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(22,163,106,.12), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(22,163,106,.09), transparent 30%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary);
+      background: rgba(22,163,106,.1);
+      padding: 7px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(36px, 6vw, 55px);
+      line-height: 1.15;
+      letter-spacing: -2px;
+      margin-bottom: 18px;
+    }
+
+    .page-hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: auto;
+      font-size: 16px;
+    }
+
+    .contact-section {
+      padding: 75px 0 95px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .contact-info,
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-info h2,
+    .contact-form h2 {
+      font-size: 25px;
+      margin-bottom: 12px;
+      letter-spacing: -.5px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 25px;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(22,163,106,.1);
+      color: var(--primary);
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .info-item h3 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .info-item p,
+    .info-item a {
+      color: var(--muted);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .info-item a:hover {
+      color: var(--primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 19px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--background);
+      color: var(--text);
+      outline: none;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22,163,106,.1);
+    }
+
+    .form-group textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    .submit-button {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: white;
+      padding: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .submit-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .submit-button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-message {
+      display: none;
+      padding: 13px;
+      border-radius: 9px;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+
+    .form-message.success {
+      display: block;
+      color: #087443;
+      background: rgba(22,163,106,.12);
+    }
+
+    .form-message.error {
+      display: block;
+      color: #c0392b;
+      background: rgba(220,60,60,.1);
+    }
+
+    .faq-prompt {
+      margin-top: 35px;
+      padding: 25px;
+      border-radius: 16px;
+      background: rgba(22,163,106,.08);
+    }
+
+    .faq-prompt h3 {
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .faq-prompt p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 13px;
+    }
+
+    .faq-prompt a {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 280px;
+      margin-top: 15px;
+    }
+
+    .footer-column h3 {
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .footer-column a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      header {
+        height: 68px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 20px 5%;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+      }
+
+      .page-hero {
+        padding: 65px 0 55px;
+      }
+
+      .contact-section {
+        padding: 45px 0 65px;
+      }
+
+      .contact-info,
+      .contact-form {
+        padding: 24px 20px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-brand {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">Growwea<span> Investments</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="investments.html">Investments</a>
+        <a href="markets.html">Markets</a>
+        <a href="insights.html">Insights</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-button" id="themeToggle" aria-label="Toggle theme">☾</button>
+        <button class="menu-button" id="menuToggle" aria-label="Open navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">We're here to help</span>
+        <h1>Get in touch with us.</h1>
+        <p>
+          Have a question, need assistance, or want to learn more about
+          Growwea Investments? Send us a message.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-grid">
+
+          <aside class="contact-info">
+            <h2>Contact information</h2>
+            <p class="section-intro">
+              Reach out to our team through the available contact channels.
+            </p>
+
+            <div class="info-item">
+              <div class="info-icon">✉</div>
+              <div>
+                <h3>Email</h3>
+                <a href="mailto:info@growwea.com">info@growwea.com</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">⌖</div>
+              <div>
+                <h3>Website</h3>
+                <a href="index.html">www.growwea.com</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">◷</div>
+              <div>
+                <h3>Enquiries</h3>
+                <p>Send us a message at any time through the contact form.</p>
+              </div>
+            </div>
+
+            <div class="faq-prompt">
+              <h3>Looking for quick answers?</h3>
+              <p>Visit our frequently asked questions page for more information.</p>
+              <a href="faq.html">Explore FAQs →</a>
+            </div>
+          </aside>
+
+          <section class="contact-form">
+            <h2>Send us a message</h2>
+            <p class="section-intro">
+              Complete the form below and your email application will open with your message.
+            </p>
+
+            <form id="contactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Full name</label>
+                  <input type="text" id="name" name="name" placeholder="Your full name" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email address</label>
+                  <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject" required>
+                  <option value="">Select a subject</option>
+                  <option value="General enquiry">General enquiry</option>
+                  <option value="Investment enquiry">Investment enquiry</option>
+                  <option value="Account assistance">Account assistance</option>
+                  <option value="Partnership">Partnership</option>
+                  <option value="Technical support">Technical support</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Your message</label>
+                <textarea id="message" name="message" placeholder="How can we help you?" required></textarea>
+              </div>
+
+              <button type="submit" class="submit-button" id="submitButton">
+                Send message →
+              </button>
+
+              <div class="form-message" id="formMessage" role="status"></div>
+            </form>
+          </section>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Growwea<span> Investments</span></a>
+          <p>
+            Building a thoughtful approach to investment opportunities
+            and financial market participation.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Company</h3>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+          <a href="insights.html">Insights</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <a href="investments.html">Investments</a>
+          <a href="markets.html">Markets</a>
+          <a href="article.html">Articles</a>
+          <a href="faq.html">FAQs</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="risk-disclosure.html">Risk Disclosure</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Growwea Investments. All rights reserved.</p>
+        <p>Growwea Investments</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applyTheme(theme) {
+      document.body.classList.toggle("dark", theme === "dark");
+      themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+    }
+
+    const savedTheme = localStorage.getItem("growwea_theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+      localStorage.setItem("growwea_theme", newTheme);
+      applyTheme(newTheme);
+    });
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+      menuToggle.textContent = navLinks.classList.contains("show") ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Contact form
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+
+    contactForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value;
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !subject || !message) {
+        formMessage.className = "form-message error";
+        formMessage.textContent = "Please complete all fields.";
+        return;
+      }
+
+      const emailSubject = encodeURIComponent(subject + " - Growwea Investments");
+      const emailBody = encodeURIComponent(
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        "Message:\n" + message
+      );
+
+      formMessage.className = "form-message success";
+      formMessage.textContent = "Opening your email application...";
+
+      window.location.href =
+        "mailto:info@growwea.com?subject=" + emailSubject +
+        "&body=" + emailBody;
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
